@@ -74,10 +74,7 @@
     <div class="rt-nav-links" style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em">
       <a href="#home" onClick="{{ goTo }}" data-target="home" style="{{ navStyles.home }}">HOME</a>
       <a href="#expertise" onClick="{{ goTo }}" data-target="expertise" style="{{ navStyles.expertise }}">EXPERTISE</a>
-      <a href="#games" onClick="{{ goTo }}" data-target="games" style="{{ navStyles.games }}">GAMES</a>
-      <sc-if value="{{ hasPrototypes }}" hint-placeholder-val="{{ false }}">
-        <a href="#games" onClick="{{ goTo }}" data-target="games" style="{{ navStyles.games }}">PROTOTYPES</a>
-      </sc-if>
+      <a href="#games" onClick="{{ goTo }}" data-target="games" style="{{ navStyles.games }}">{{ gamesNavLabel }}</a>
       <a href="#systems" onClick="{{ goTo }}" data-target="systems" style="{{ navStyles.systems }}">GAMEPLAY SYSTEMS</a>
       <a href="#tools" onClick="{{ goTo }}" data-target="tools" style="{{ navStyles.tools }}">TOOLS</a>
       <a href="#jams" onClick="{{ goTo }}" data-target="jams" style="{{ navStyles.jams }}">GAME JAMS</a>
@@ -1157,6 +1154,7 @@ class Component extends DCLogic {
       prototypes,
       works: [...projects, ...prototypes],
       hasPrototypes: RAW_PROTOTYPES.length > 0,
+      gamesNavLabel: RAW_PROTOTYPES.length > 0 ? 'GAMES & PROTOTYPES' : 'GAMES',
       roles,
       tools,
       gameplaySystems,
