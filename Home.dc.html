@@ -550,39 +550,42 @@ const PALETTE = {
 };
 
 // Skills & Expertise: grouped, each item with a real brand icon (via simpleicons.org).
+// Real brand icons: devicon's CDN for language/tool logos (actual brand colours baked in),
+// falling back to simpleicons.org only where devicon has no entry (Miro).
+const DEVICON = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}.svg`;
 const RAW_SKILL_GROUPS = [
   {
     label: 'LANGUAGES', accent: PALETTE.blue,
     items: [
-      { name: 'C++', slug: 'cplusplus' },
-      { name: 'C#', slug: 'csharp' },
-      { name: 'PYTHON (SCRIPTING)', slug: 'python' },
-      { name: 'GLSL', slug: 'opengl' }
+      { name: 'C++', icon: DEVICON('cplusplus/cplusplus-original') },
+      { name: 'C#', icon: DEVICON('csharp/csharp-original') },
+      { name: 'PYTHON (SCRIPTING)', icon: DEVICON('python/python-original') },
+      { name: 'GLSL', icon: DEVICON('opengl/opengl-original') }
     ]
   },
   {
     label: 'ENGINES', accent: PALETTE.rose,
     items: [
-      { name: 'UNREAL ENGINE', slug: 'unrealengine' },
-      { name: 'UNITY', slug: 'unity' }
+      { name: 'UNREAL ENGINE', icon: DEVICON('unrealengine/unrealengine-original') },
+      { name: 'UNITY', icon: DEVICON('unity/unity-original') }
     ]
   },
   {
     label: 'TOOLS & WORKFLOW', accent: PALETTE.violet,
     items: [
-      { name: 'GITHUB', slug: 'github' },
-      { name: 'GIT BASH', slug: 'gnubash' },
-      { name: 'NOTION', slug: 'notion' },
-      { name: 'MIRO', slug: 'miro' }
+      { name: 'GITHUB', icon: DEVICON('github/github-original') },
+      { name: 'GIT BASH', icon: DEVICON('bash/bash-original') },
+      { name: 'NOTION', icon: DEVICON('notion/notion-original') },
+      { name: 'MIRO', icon: 'https://cdn.simpleicons.org/miro' }
     ]
   },
   {
     label: 'DATA & APIS', accent: PALETTE.teal,
     items: [
-      { name: 'JSON', slug: 'json' },
-      { name: 'FIREBASE', slug: 'firebase' },
-      { name: 'POSTMAN', slug: 'postman' },
-      { name: 'REST APIS', slug: 'openapiinitiative' }
+      { name: 'JSON', icon: DEVICON('json/json-plain') },
+      { name: 'FIREBASE', icon: DEVICON('firebase/firebase-plain') },
+      { name: 'POSTMAN', icon: DEVICON('postman/postman-original') },
+      { name: 'REST APIS', icon: DEVICON('openapi/openapi-original') }
     ]
   }
 ];
@@ -890,7 +893,7 @@ class Component extends DCLogic {
       label: g.label,
       items: g.items.map((s) => ({
         ...s,
-        iconUrl: `https://cdn.simpleicons.org/${s.slug}`,
+        iconUrl: s.icon,
         borderAccent: vividize(g.accent)
       }))
     }));
