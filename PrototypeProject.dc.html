@@ -193,6 +193,40 @@
                   <div style="{{ goal.cardStyle }}">
                     <div style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.04em; color: {{ goal.onCard }}; margin-bottom: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.18)">{{ goal.heading }}</div>
                     <div style="font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.8; color: {{ goal.onCard }}">{{ goal.body }}</div>
+                    <sc-if value="{{ goal.hasAiFlow }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top: 16px">
+                        <div style="display: grid; grid-template-columns: 1fr 32px 1fr; gap: 0; align-items: center; margin-bottom: 10px">
+                          <div style="display: flex; align-items: center; gap: 8px; justify-content: center">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #2B2F36; display: flex; align-items: center; justify-content: center; flex: none">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                            </div>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: {{ goal.onCard }}">AI</span>
+                          </div>
+                          <div></div>
+                          <div style="display: flex; align-items: center; gap: 8px; justify-content: center">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: {{ goal.accent }}; display: flex; align-items: center; justify-content: center; flex: none">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+                            </div>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: {{ goal.onCard }}">ME</span>
+                          </div>
+                        </div>
+                        <sc-for list="{{ goal.aiFlow }}" as="step" hint-placeholder-count="6">
+                          <div style="display: grid; grid-template-columns: 1fr 32px 1fr; align-items: stretch; margin-bottom: 10px">
+                            <div style="background: #F2F1EF; border-left: 3px solid #6B7178; border-radius: 3px; padding: 12px 14px; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.5; color: #14161A; display: flex; align-items: center">{{ step.ai }}</div>
+                            <div style="display: flex; align-items: center; justify-content: center">
+                              <svg width="18" height="14" viewBox="0 0 22 16" fill="none"><path d="M1 8h16" stroke="#9AA0A8" stroke-width="1.6"></path><path d="M13 2l6 6-6 6" stroke="#9AA0A8" stroke-width="1.6" fill="none"></path></svg>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.6); border-left: 3px solid {{ goal.accent }}; border-radius: 3px; padding: 12px 14px; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.5; color: #14161A; display: flex; align-items: center">{{ step.me }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ goal.hasOwnership }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top: 14px; background: #14161A; border-radius: 4px; padding: 14px 18px">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: {{ goal.accent }}; margin-bottom: 6px">ENGINEERING OWNERSHIP</div>
+                        <div style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.6; color: #FFFFFF">{{ goal.ownership }}</div>
+                      </div>
+                    </sc-if>
                     <sc-if value="{{ goal.hasPoints }}" hint-placeholder-val="{{ false }}">
                       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
                         <sc-for list="{{ goal.points }}" as="point" hint-placeholder-count="3">
@@ -381,6 +415,20 @@ const RAW_PROTOTYPES = [
             body: 'One UInventory component holds the core inventory logic — AddItem, RemoveItem, PickItem, DropItem — and gets reused across every storage-type station (shelf, fridge) rather than reimplemented per class. At game start, each shelf or fridge pulls its own share out of one central inventory, filtered by storage location, so stock configuration lives in one place instead of being duplicated per station.',
             media: ['assets/prototypes/restaurant-tycoon/centralized-inventory-1.png', 'assets/prototypes/restaurant-tycoon/centralized-inventory-2.png'],
             wide: true
+          },
+          {
+            heading: 'AI-ASSISTED DEVELOPMENT',
+            body: "AI was a tool in the workflow, not a decision-maker. Each stage below shows what it was used for, and what stayed on me.",
+            aiFlow: [
+              { ai: 'Suggested alternative architectural splits across Actors, Components, Data Assets, GameMode and GameState.', me: 'Decided the final layer boundaries and kept each class to exactly one architectural role.' },
+              { ai: 'Proposed data-asset field layouts for ingredients, stations, slots and recipes.', me: 'Selected which fields actually belonged on the asset versus the runtime class.' },
+              { ai: 'Generated boilerplate for repetitive station and slot subclasses.', me: 'Reviewed and adapted every generated class into the shared AStationBase / ASlotsBase pattern.' },
+              { ai: 'Assisted iterative refactors toward the reusable UStackPointComponent and IInteractable interface.', me: 'Directed which duplicated logic to pull out, and verified every station still behaved correctly after.' },
+              { ai: 'Helped investigate bugs in the inferred-recipe cooking logic and delegate-based listener wiring.', me: 'Diagnosed the actual root cause each time and implemented the fix.' },
+              { ai: '—', me: 'Validated the full system end-to-end across all six UStackPointComponent uses and every station type.' }
+            ],
+            ownership: "Personally responsible for system architecture, data flow, technical decisions, integration and final validation.",
+            media: []
           }
         ]
       },
@@ -484,6 +532,20 @@ const RAW_PROTOTYPES = [
               "FadeDuration and a safety timeout control how a fire visually burns out once its object reaches Burnt"
             ],
             media: ['assets/prototypes/dynamic-fire-system/architecture/designer-parameters-table.png']
+          },
+          {
+            heading: 'AI-ASSISTED DEVELOPMENT',
+            body: "AI was a tool in the workflow, not a decision-maker. Each stage below shows what it was used for, and what stayed on me.",
+            aiFlow: [
+              { ai: 'Suggested alternative approaches for spread detection, including scripted volumes versus reading live Niagara particle data.', me: 'Chose the particle-export approach after weighing it against a fixed-trigger-volume design.' },
+              { ai: 'Proposed ways to split responsibility between the fire and the thing that burns.', me: 'Settled on the AFire / UBurnable split and the Ignite() / OnBurnStateChanged contract between them.' },
+              { ai: 'Generated the editor Python script that builds the char material graph\'s radial burn mask.', me: 'Reviewed and tuned every node by hand to fit this project\'s parameter names and material layout.' },
+              { ai: 'Assisted iterative refactors of the Fresh / Burning / Collapsing / Burnt state machine.', me: 'Directed the state logic itself and verified it held up across every spread chain.' },
+              { ai: 'Helped investigate why the detection sweep was re-evaluating every animated particle frame.', me: 'Diagnosed the real cost and collapsed it down to a single outer-layer sweep.' },
+              { ai: '—', me: 'Profiled the capsule sweep independently and validated spread behaviour across every designer-tunable parameter.' }
+            ],
+            ownership: "Personally responsible for system architecture, data flow, technical decisions, integration and final validation.",
+            media: []
           }
         ]
       }
@@ -665,7 +727,7 @@ class Component extends DCLogic {
           const mediaSlots = Array.from({ length: slotCount }, (_, i) => mediaList[i] ? { src: mediaList[i], isPlaceholder: false } : { src: '', isPlaceholder: true });
           const mediaGridStyle = `display: grid; grid-template-columns: repeat(${slotCount}, 1fr); gap: 10px; margin-top: 14px`;
           const cardStyle = { background: '#FFFFFF', borderTop: `14px solid ${vividize(accent)}`, padding: '18px 22px', borderRadius: '2px' };
-          return { ...g, hasPoints: !!(g.points && g.points.length), hasMedia: !!(g.media && g.media.length), hasNote: !!g.note, noteLabel: g.noteLabel || 'NOTE', mediaSlots, mediaGridStyle, accent, fillBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(accent), cardStyle };
+          return { ...g, hasPoints: !!(g.points && g.points.length), hasMedia: !!(g.media && g.media.length), hasNote: !!g.note, noteLabel: g.noteLabel || 'NOTE', hasAiFlow: !!(g.aiFlow && g.aiFlow.length), hasOwnership: !!g.ownership, mediaSlots, mediaGridStyle, accent, fillBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(accent), cardStyle };
         })
       }))
     };
