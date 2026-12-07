@@ -350,34 +350,41 @@
         </div>
       </div>
 
-      <!-- ===== AI-ASSISTED DEVELOPMENT ===== -->
+      <!-- ===== AI-ASSISTED DEVELOPMENT (AI / ME flow) ===== -->
       <div style="margin-top: 84px">
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.35em; color: #14161A; text-align: center">07. AI-ASSISTED DEVELOPMENT</div>
-        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.03em; text-align: center; margin-top: 8px">HOW AI FIT INTO THE WORKFLOW</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #14161A; max-width: 760px; margin: 18px auto 0 auto; text-align: center; opacity: 0.85">AI-assisted development was integrated into my workflow to accelerate prototyping, implementation and iterative refinement.</div>
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.03em; text-align: center; margin-top: 8px">WHO DID WHAT</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #14161A; max-width: 760px; margin: 18px auto 0 auto; text-align: center; opacity: 0.85">AI was a tool in the workflow, not a decision-maker. Each stage below shows what it was used for, and what stayed on me.</div>
 
-        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: 28px auto 0 auto">
-          <div style="display: flex; align-items: flex-start; gap: 14px; background: #FFFFFF; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #14161A">
-            <span>Rapidly explored and prototyped alternative technical approaches before committing to a design.</span>
+        <div style="max-width: 860px; margin: 32px auto 0 auto">
+          <div style="display: grid; grid-template-columns: 1fr 36px 1fr; gap: 0 0; align-items: center; margin-bottom: 14px">
+            <div style="display: flex; align-items: center; gap: 10px; justify-content: center">
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #2B2F36; display: flex; align-items: center; justify-content: center; flex: none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+              </div>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #14161A">AI</span>
+            </div>
+            <div></div>
+            <div style="display: flex; align-items: center; gap: 10px; justify-content: center">
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #F2C49E; display: flex; align-items: center; justify-content: center; flex: none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.8"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+              </div>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #14161A">ME</span>
+            </div>
           </div>
-          <div style="display: flex; align-items: flex-start; gap: 14px; background: #FFFFFF; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #14161A">
-            <span>Evaluated implementation suggestions and selected solutions based on system requirements and performance constraints.</span>
-          </div>
-          <div style="display: flex; align-items: flex-start; gap: 14px; background: #FFFFFF; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #14161A">
-            <span>Used AI to enhance boilerplate code and accelerate repetitive implementation tasks.</span>
-          </div>
-          <div style="display: flex; align-items: flex-start; gap: 14px; background: #FFFFFF; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #14161A">
-            <span>Iteratively refactored code to improve readability, maintainability and consistency.</span>
-          </div>
-          <div style="display: flex; align-items: flex-start; gap: 14px; background: #FFFFFF; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #14161A">
-            <span>Leveraged AI as a debugging partner to investigate errors, analyse unexpected behaviour and refine solutions.</span>
-          </div>
-          <div style="display: flex; align-items: flex-start; gap: 14px; background: #FFFFFF; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #14161A">
-            <span>Used profiling tools to identify performance bottlenecks and independently selected optimisation techniques based on computational complexity and measured runtime costs, targeting execution under 3 ms on the game thread.</span>
-          </div>
+
+          <sc-for list="{{ project.aiFlow }}" as="step" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: 1fr 36px 1fr; align-items: stretch; margin-bottom: 12px">
+              <div style="background: #EEF2F6; border-left: 3px solid #6B7178; border-radius: 3px; padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.55; color: #14161A; display: flex; align-items: center">{{ step.ai }}</div>
+              <div style="display: flex; align-items: center; justify-content: center">
+                <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M1 8h16" stroke="#9AA0A8" stroke-width="1.6"></path><path d="M13 2l6 6-6 6" stroke="#9AA0A8" stroke-width="1.6" fill="none"></path></svg>
+              </div>
+              <div style="background: #FFF6EC; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.55; color: #14161A; display: flex; align-items: center">{{ step.me }}</div>
+            </div>
+          </sc-for>
         </div>
 
-        <div style="max-width: 760px; margin: 22px auto 0 auto; background: #14161A; border-radius: 4px; padding: 18px 22px">
+        <div style="max-width: 860px; margin: 22px auto 0 auto; background: #14161A; border-radius: 4px; padding: 18px 22px">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: #F2C49E; margin-bottom: 6px">ENGINEERING OWNERSHIP</div>
           <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #FFFFFF">Personally responsible for system architecture, data flow, technical decisions, integration, profiling, optimisation strategy and final validation.</div>
         </div>
@@ -535,6 +542,14 @@ const RAW_TOOLS = [
     banner: 'assets/plugins/windfield/hero.gif', bannerVideoId: 'SLXdYUJeqb4',
     tagline: 'A drag-and-drop, physically reactive wind plugin for Unreal Engine 5, built from procedural grid math and cached detection, not a single line trace.',
     overviewIntro: "WindField is a dynamic gameplay system delivered as an Unreal Engine 5 plugin, adding real-time, physically reactive wind to a scene in minutes, no Blueprint graphs or C++ required. Wind is generated procedurally and interacts directly with static meshes, breaking on obstacles instead of passing through them.",
+    aiFlow: [
+      { ai: 'Suggested alternative implementation approaches for grid-based wind simulation.', me: 'Weighed each against the performance budget and committed to procedural grid math over physics queries.' },
+      { ai: 'Proposed implementation options for overlap-based object detection.', me: 'Selected the caching approach based on measured per-tick cost, not just correctness.' },
+      { ai: 'Generated boilerplate for repetitive parts of the plugin module and data structures.', me: 'Reviewed every generated class before it was wired into the system, and rewrote what didn\'t fit.' },
+      { ai: 'Assisted iterative refactors for readability and consistency across the codebase.', me: 'Decided what needed refactoring and verified behaviour stayed identical afterward.' },
+      { ai: 'Acted as a debugging partner when wind forces behaved unexpectedly near obstacles.', me: 'Diagnosed the actual root cause and implemented the fix.' },
+      { ai: '—', me: 'Profiled the plugin independently, selected optimisation techniques by computational complexity, and hit under 3ms on 200+ simulating objects.' }
+    ],
     overviewTriad: [
       card(PALETTE[0], { label: 'THE PROBLEM', title: 'Realistic wind that respects geometry', body: 'Without the usual performance cost.' }),
       card(PALETTE[1], { label: 'THE APPROACH', title: 'Procedural grid math, vector-based detection & Perlin noise', body: 'Zero line traces, anywhere.' }),

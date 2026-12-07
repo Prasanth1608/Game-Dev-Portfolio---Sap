@@ -191,6 +191,9 @@
               <sc-if value="{{ project.inDevelopment }}" hint-placeholder-val="{{ false }}">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FFC857; padding: 2px 6px; border-radius: 3px">IN DEVELOPMENT</span>
               </sc-if>
+              <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+              </sc-if>
             </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
               <div>
@@ -258,7 +261,12 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">SYSTEM_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px; display: inline-block">{{ project.index }}</div>
+            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+              <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
+              <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+              </sc-if>
+            </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
               <div>
                 <div style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.02em; color: #FFFFFF; line-height: 1; text-shadow: 0 2px 20px rgba(0,0,0,0.8)">{{ project.title }}</div>
@@ -328,7 +336,12 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">TOOL_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px; display: inline-block">{{ project.index }}</div>
+            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+              <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
+              <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+              </sc-if>
+            </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
               <div>
                 <div style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.02em; color: #FFFFFF; line-height: 1; text-shadow: 0 2px 20px rgba(0,0,0,0.8)">{{ project.title }}</div>
@@ -398,7 +411,12 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">JAM_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px; display: inline-block">{{ project.index }}</div>
+            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+              <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
+              <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+              </sc-if>
+            </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
               <div>
                 <div style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.02em; color: #FFFFFF; line-height: 1; text-shadow: 0 2px 20px rgba(0,0,0,0.8)">{{ project.title }}</div>
@@ -556,7 +574,7 @@ const RAW_PROJECTS = [
 const RAW_PROTOTYPES = [
   {
     title: 'RESTAURANT TYCOON', tags: 'UNREAL ENGINE · C++ · GAMEPLAY SYSTEMS', accent: PALETTE.amber,
-    banner: 'assets/prototypes/restaurant-tycoon/banner.png', trailerId: 'ck9lDlO1nqY', inDevelopment: true,
+    banner: 'assets/prototypes/restaurant-tycoon/banner.png', trailerId: 'ck9lDlO1nqY', inDevelopment: true, aiAssisted: true,
     overview: 'RESTAURANT TYCOON is a cooking-and-serving management prototype built in Unreal Engine, where players prep ingredients, cook orders at the stove, plate them, serve tables, and keep washing stations clear before time runs out.\n\nWhat makes it different: set in an ancient, India-inspired kitchen, RESTAURANT TYCOON is a cozy restaurant-management sim built to bring the pride of Indian cooking back from the past. It’s not a race against the clock, it’s a craft: the game notices the quality of your plating, your consistency, and your mistakes, and rewards you with exactly what you’ve earned.\n\nEngineering Quality: a single reusable stack-point component, handling snap-to-point placement with configurable capacity, is reused unmodified across six different contexts, a plate station’s stack, a washing station’s wash point, a table’s placement spots, a trash bin’s discard point, a cooking slot’s ingredient point, and a plate’s own food point, composition over duplicated per-station logic.'
   },
   {
@@ -575,12 +593,12 @@ const RAW_PROTOTYPES = [
 // detailPage points each entry back at whichever template file still holds its full breakdown content.
 const RAW_GAMEPLAY_SYSTEMS = [
   {
-    title: 'DYNAMIC FIRE SYSTEM', tags: 'UNREAL ENGINE 5 · C++ · NIAGARA · CHAOS PHYSICS', accent: PALETTE.rose, detailPage: 'PrototypeProject.dc.html',
+    title: 'DYNAMIC FIRE SYSTEM', tags: 'UNREAL ENGINE 5 · C++ · NIAGARA · CHAOS PHYSICS', accent: PALETTE.rose, detailPage: 'PrototypeProject.dc.html', aiAssisted: true,
     banner: 'assets/prototypes/dynamic-fire-system/banner.png', trailerId: 'OVh105VYLOw',
     overview: 'DYNAMIC FIRE SYSTEM is a gameplay system built in Unreal Engine 5 where fire spreads from object to object on its own, chars what it touches, and brings structures down piece by piece, driven by two small C++ classes and a single material.\n\nWhat makes it different: spread is driven by the simulation itself, a Niagara particle system exports its live particle data straight into C++, which sweeps for burnable neighbours and ignites them, so a bigger or wilder fire naturally reaches further with no scripted spread volumes. Designers here can tweak values to make the best and believable fire, with just a few settings.'
   },
   {
-    title: 'WIND FIELD', tags: 'UNREAL ENGINE · C++ · PLUGIN', accent: PALETTE.orange, detailPage: 'ToolsProject.dc.html',
+    title: 'WIND FIELD', tags: 'UNREAL ENGINE · C++ · PLUGIN', accent: PALETTE.orange, detailPage: 'ToolsProject.dc.html', aiAssisted: true,
     banner: 'assets/plugins/windfield/card-thumbnail.png', trailerId: 'SLXdYUJeqb4', buildTime: '4 Months',
     fabUrl: 'https://www.fab.com/listings/e5496656-6142-490f-8578-316b3eb8cca4?lang=en',
     overview: 'WindField is a dynamic gameplay system delivered as an Unreal Engine 5 plugin, bringing physically reactive wind to any level in minutes, drag, drop, and the environment starts moving. Built for designers and artists who need believable environmental motion without hand-rolling a wind system from scratch.\n\nWhat makes it different: WindField is fully obstacle-aware, detecting geometry and breaking around it, without a single raytrace or per-tick collision query. Every interaction runs on pure math-based grid and vector calculations instead, keeping it highly optimised enough to simulate 200+ objects at under 3ms on the game thread.\n\nEngineering Quality: built on solid OOP architecture with dedicated error handling and debugging strategies for long-term maintainability, developed end-to-end following Agile practices, from first prototype through iterative polish.'
