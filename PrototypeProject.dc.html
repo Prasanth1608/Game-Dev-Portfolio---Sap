@@ -285,6 +285,16 @@
 
 </x-dc>
 <script type="text/x-dc" data-dc-script>
+// Shared across every AI-assisted project page: the same 5 stages, not a per-project breakdown.
+// I own every decision; AI accelerates exploration and implementation.
+const AI_DEV_FLOW = [
+  { ai: 'Helped brainstorm alternative approaches and logic flows for the problem.', me: "Weighed each option against the system's real constraints and decided the direction." },
+  { ai: 'Proposed structural splits and class responsibilities to set up the architecture.', me: 'Defined the final architecture boundaries and how the pieces talk to each other.' },
+  { ai: 'Suggested data structures and representations to model the problem.', me: 'Selected the structures that actually fit the performance and memory constraints.' },
+  { ai: 'Generated boilerplate, accelerated repetitive code, and helped investigate bugs.', me: 'Reviewed every change, diagnosed the real root cause, and wrote the fix.' },
+  { ai: 'Assisted iterative refactors and suggested angles for optimisation.', me: 'Decided what to refactor, profiled independently, and verified the result.' }
+];
+
 const RAW_PROTOTYPES = [
   {
     title: 'COLLECTIONS', tags: 'UNREAL ENGINE 5 · C++ · GAMEPLAY SYSTEMS', accent: '#6EE7C8',
@@ -418,16 +428,9 @@ const RAW_PROTOTYPES = [
           },
           {
             heading: 'AI-ASSISTED DEVELOPMENT',
-            body: "AI was a tool in the workflow, not a decision-maker. Each stage below shows what it was used for, and what stayed on me.",
-            aiFlow: [
-              { ai: 'Suggested alternative architectural splits across Actors, Components, Data Assets, GameMode and GameState.', me: 'Decided the final layer boundaries and kept each class to exactly one architectural role.' },
-              { ai: 'Proposed data-asset field layouts for ingredients, stations, slots and recipes.', me: 'Selected which fields actually belonged on the asset versus the runtime class.' },
-              { ai: 'Generated boilerplate for repetitive station and slot subclasses.', me: 'Reviewed and adapted every generated class into the shared AStationBase / ASlotsBase pattern.' },
-              { ai: 'Assisted iterative refactors toward the reusable UStackPointComponent and IInteractable interface.', me: 'Directed which duplicated logic to pull out, and verified every station still behaved correctly after.' },
-              { ai: 'Helped investigate bugs in the inferred-recipe cooking logic and delegate-based listener wiring.', me: 'Diagnosed the actual root cause each time and implemented the fix.' },
-              { ai: '—', me: 'Validated the full system end-to-end across all six UStackPointComponent uses and every station type.' }
-            ],
-            ownership: "Personally responsible for system architecture, data flow, technical decisions, integration and final validation.",
+            body: "This is the same approach behind every AI-assisted build on this site: AI accelerates exploration and implementation, every decision, verification and redesign stays with me.",
+            aiFlow: AI_DEV_FLOW,
+            ownership: "I own every decision in this process. AI's output is verified against the system's real requirements, and re-designed by hand whenever it doesn't hold up.",
             media: []
           }
         ]
@@ -535,16 +538,9 @@ const RAW_PROTOTYPES = [
           },
           {
             heading: 'AI-ASSISTED DEVELOPMENT',
-            body: "AI was a tool in the workflow, not a decision-maker. Each stage below shows what it was used for, and what stayed on me.",
-            aiFlow: [
-              { ai: 'Suggested alternative approaches for spread detection, including scripted volumes versus reading live Niagara particle data.', me: 'Chose the particle-export approach after weighing it against a fixed-trigger-volume design.' },
-              { ai: 'Proposed ways to split responsibility between the fire and the thing that burns.', me: 'Settled on the AFire / UBurnable split and the Ignite() / OnBurnStateChanged contract between them.' },
-              { ai: 'Generated the editor Python script that builds the char material graph\'s radial burn mask.', me: 'Reviewed and tuned every node by hand to fit this project\'s parameter names and material layout.' },
-              { ai: 'Assisted iterative refactors of the Fresh / Burning / Collapsing / Burnt state machine.', me: 'Directed the state logic itself and verified it held up across every spread chain.' },
-              { ai: 'Helped investigate why the detection sweep was re-evaluating every animated particle frame.', me: 'Diagnosed the real cost and collapsed it down to a single outer-layer sweep.' },
-              { ai: '—', me: 'Profiled the capsule sweep independently and validated spread behaviour across every designer-tunable parameter.' }
-            ],
-            ownership: "Personally responsible for system architecture, data flow, technical decisions, integration and final validation.",
+            body: "This is the same approach behind every AI-assisted build on this site: AI accelerates exploration and implementation, every decision, verification and redesign stays with me.",
+            aiFlow: AI_DEV_FLOW,
+            ownership: "I own every decision in this process. AI's output is verified against the system's real requirements, and re-designed by hand whenever it doesn't hold up.",
             media: []
           }
         ]

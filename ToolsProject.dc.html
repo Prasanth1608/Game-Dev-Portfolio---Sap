@@ -354,7 +354,7 @@
       <div style="margin-top: 84px">
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.35em; color: #14161A; text-align: center">07. AI-ASSISTED DEVELOPMENT</div>
         <div style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.03em; text-align: center; margin-top: 8px">WHO DID WHAT</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #14161A; max-width: 760px; margin: 18px auto 0 auto; text-align: center; opacity: 0.85">AI was a tool in the workflow, not a decision-maker. Each stage below shows what it was used for, and what stayed on me.</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #14161A; max-width: 760px; margin: 18px auto 0 auto; text-align: center; opacity: 0.85">This is the same approach behind every AI-assisted build on this site: AI accelerates exploration and implementation, every decision, verification and redesign stays with me.</div>
 
         <div style="max-width: 860px; margin: 32px auto 0 auto">
           <div style="display: grid; grid-template-columns: 1fr 36px 1fr; gap: 0 0; align-items: center; margin-bottom: 14px">
@@ -386,7 +386,7 @@
 
         <div style="max-width: 860px; margin: 22px auto 0 auto; background: #14161A; border-radius: 4px; padding: 18px 22px">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: #F2C49E; margin-bottom: 6px">ENGINEERING OWNERSHIP</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #FFFFFF">Personally responsible for system architecture, data flow, technical decisions, integration, profiling, optimisation strategy and final validation.</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #FFFFFF">I own every decision in this process. AI's output is verified against the system's real requirements, and re-designed by hand whenever it doesn't hold up.</div>
         </div>
       </div>
 
@@ -532,6 +532,16 @@ function card(color, bodyMore) {
   return { color, textColor: '#14161A', bg: '#FFFFFF', borderAccent: vividize(color), ...bodyMore };
 }
 
+// Shared across every AI-assisted project page: the same 5 stages, not a per-project breakdown.
+// I own every decision; AI accelerates exploration and implementation.
+const AI_DEV_FLOW = [
+  { ai: 'Helped brainstorm alternative approaches and logic flows for the problem.', me: "Weighed each option against the system's real constraints and decided the direction." },
+  { ai: 'Proposed structural splits and class responsibilities to set up the architecture.', me: 'Defined the final architecture boundaries and how the pieces talk to each other.' },
+  { ai: 'Suggested data structures and representations to model the problem.', me: 'Selected the structures that actually fit the performance and memory constraints.' },
+  { ai: 'Generated boilerplate, accelerated repetitive code, and helped investigate bugs.', me: 'Reviewed every change, diagnosed the real root cause, and wrote the fix.' },
+  { ai: 'Assisted iterative refactors and suggested angles for optimisation.', me: 'Decided what to refactor, profiled independently, and verified the result.' }
+];
+
 const RAW_TOOLS = [
   {
     title: 'WIND FIELD',
@@ -542,14 +552,7 @@ const RAW_TOOLS = [
     banner: 'assets/plugins/windfield/hero.gif', bannerVideoId: 'SLXdYUJeqb4',
     tagline: 'A drag-and-drop, physically reactive wind plugin for Unreal Engine 5, built from procedural grid math and cached detection, not a single line trace.',
     overviewIntro: "WindField is a dynamic gameplay system delivered as an Unreal Engine 5 plugin, adding real-time, physically reactive wind to a scene in minutes, no Blueprint graphs or C++ required. Wind is generated procedurally and interacts directly with static meshes, breaking on obstacles instead of passing through them.",
-    aiFlow: [
-      { ai: 'Suggested alternative implementation approaches for grid-based wind simulation.', me: 'Weighed each against the performance budget and committed to procedural grid math over physics queries.' },
-      { ai: 'Proposed implementation options for overlap-based object detection.', me: 'Selected the caching approach based on measured per-tick cost, not just correctness.' },
-      { ai: 'Generated boilerplate for repetitive parts of the plugin module and data structures.', me: 'Reviewed every generated class before it was wired into the system, and rewrote what didn\'t fit.' },
-      { ai: 'Assisted iterative refactors for readability and consistency across the codebase.', me: 'Decided what needed refactoring and verified behaviour stayed identical afterward.' },
-      { ai: 'Acted as a debugging partner when wind forces behaved unexpectedly near obstacles.', me: 'Diagnosed the actual root cause and implemented the fix.' },
-      { ai: '—', me: 'Profiled the plugin independently, selected optimisation techniques by computational complexity, and hit under 3ms on 200+ simulating objects.' }
-    ],
+    aiFlow: AI_DEV_FLOW,
     overviewTriad: [
       card(PALETTE[0], { label: 'THE PROBLEM', title: 'Realistic wind that respects geometry', body: 'Without the usual performance cost.' }),
       card(PALETTE[1], { label: 'THE APPROACH', title: 'Procedural grid math, vector-based detection & Perlin noise', body: 'Zero line traces, anywhere.' }),
