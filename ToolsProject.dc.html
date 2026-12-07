@@ -350,46 +350,6 @@
         </div>
       </div>
 
-      <!-- ===== AI-ASSISTED DEVELOPMENT (AI / ME flow) ===== -->
-      <div style="margin-top: 84px">
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.35em; color: #14161A; text-align: center">07. AI-ASSISTED DEVELOPMENT</div>
-        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.03em; text-align: center; margin-top: 8px">WHO DID WHAT</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #14161A; max-width: 760px; margin: 18px auto 0 auto; text-align: center; opacity: 0.85">This is the same approach behind every AI-assisted build on this site: AI accelerates exploration and implementation, every decision, verification and redesign stays with me.</div>
-
-        <div style="max-width: 860px; margin: 32px auto 0 auto">
-          <div style="display: grid; grid-template-columns: 1fr 36px 1fr; gap: 0 0; align-items: center; margin-bottom: 14px">
-            <div style="display: flex; align-items: center; gap: 10px; justify-content: center">
-              <div style="width: 30px; height: 30px; border-radius: 50%; background: #2B2F36; display: flex; align-items: center; justify-content: center; flex: none">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
-              </div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #14161A">AI</span>
-            </div>
-            <div></div>
-            <div style="display: flex; align-items: center; gap: 10px; justify-content: center">
-              <div style="width: 30px; height: 30px; border-radius: 50%; background: #F2C49E; display: flex; align-items: center; justify-content: center; flex: none">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.8"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
-              </div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #14161A">ME</span>
-            </div>
-          </div>
-
-          <sc-for list="{{ project.aiFlow }}" as="step" hint-placeholder-count="6">
-            <div style="display: grid; grid-template-columns: 1fr 36px 1fr; align-items: stretch; margin-bottom: 12px">
-              <div style="background: #EEF2F6; border-left: 3px solid #6B7178; border-radius: 3px; padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.55; color: #14161A; display: flex; align-items: center">{{ step.ai }}</div>
-              <div style="display: flex; align-items: center; justify-content: center">
-                <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M1 8h16" stroke="#9AA0A8" stroke-width="1.6"></path><path d="M13 2l6 6-6 6" stroke="#9AA0A8" stroke-width="1.6" fill="none"></path></svg>
-              </div>
-              <div style="background: #FFF6EC; border-left: 3px solid #F2C49E; border-radius: 3px; padding: 14px 16px; font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.55; color: #14161A; display: flex; align-items: center">{{ step.me }}</div>
-            </div>
-          </sc-for>
-        </div>
-
-        <div style="max-width: 860px; margin: 22px auto 0 auto; background: #14161A; border-radius: 4px; padding: 18px 22px">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: #F2C49E; margin-bottom: 6px">ENGINEERING OWNERSHIP</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; color: #FFFFFF">I own every decision in this process. AI's output is verified against the system's real requirements, and re-designed by hand whenever it doesn't hold up.</div>
-        </div>
-      </div>
-
       <!-- ===== FAB CTA ===== -->
       <sc-if value="{{ project.fabUrl }}" hint-placeholder-val="{{ false }}">
         <div style="margin-top: 84px; padding-top: 40px; border-top: 1px solid rgba(20,22,26,0.12); text-align: center">
@@ -532,16 +492,6 @@ function card(color, bodyMore) {
   return { color, textColor: '#14161A', bg: '#FFFFFF', borderAccent: vividize(color), ...bodyMore };
 }
 
-// Shared across every AI-assisted project page: the same 5 stages, not a per-project breakdown.
-// I own every decision; AI accelerates exploration and implementation.
-const AI_DEV_FLOW = [
-  { ai: 'Helped brainstorm alternative approaches and logic flows for the problem.', me: "Weighed each option against the system's real constraints and decided the direction." },
-  { ai: 'Proposed structural splits and class responsibilities to set up the architecture.', me: 'Defined the final architecture boundaries and how the pieces talk to each other.' },
-  { ai: 'Suggested data structures and representations to model the problem.', me: 'Selected the structures that actually fit the performance and memory constraints.' },
-  { ai: 'Generated boilerplate, accelerated repetitive code, and helped investigate bugs.', me: 'Reviewed every change, diagnosed the real root cause, and wrote the fix.' },
-  { ai: 'Assisted iterative refactors and suggested angles for optimisation.', me: 'Decided what to refactor, profiled independently, and verified the result.' }
-];
-
 const RAW_TOOLS = [
   {
     title: 'WIND FIELD',
@@ -552,7 +502,6 @@ const RAW_TOOLS = [
     banner: 'assets/plugins/windfield/hero.gif', bannerVideoId: 'SLXdYUJeqb4',
     tagline: 'A drag-and-drop, physically reactive wind plugin for Unreal Engine 5, built from procedural grid math and cached detection, not a single line trace.',
     overviewIntro: "WindField is a dynamic gameplay system delivered as an Unreal Engine 5 plugin, adding real-time, physically reactive wind to a scene in minutes, no Blueprint graphs or C++ required. Wind is generated procedurally and interacts directly with static meshes, breaking on obstacles instead of passing through them.",
-    aiFlow: AI_DEV_FLOW,
     overviewTriad: [
       card(PALETTE[0], { label: 'THE PROBLEM', title: 'Realistic wind that respects geometry', body: 'Without the usual performance cost.' }),
       card(PALETTE[1], { label: 'THE APPROACH', title: 'Procedural grid math, vector-based detection & Perlin noise', body: 'Zero line traces, anywhere.' }),
