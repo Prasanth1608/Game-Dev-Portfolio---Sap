@@ -74,6 +74,7 @@
       <a href="#systems" onClick="{{ goTo }}" data-target="systems" style="{{ navStyles.systems }}">GAMEPLAY SYSTEMS</a>
       <a href="#tools" onClick="{{ goTo }}" data-target="tools" style="{{ navStyles.tools }}">TOOLS</a>
       <a href="#jams" onClick="{{ goTo }}" data-target="jams" style="{{ navStyles.jams }}">GAME JAMS</a>
+      <a href="#achievements" onClick="{{ goTo }}" data-target="achievements" style="{{ navStyles.achievements }}">ACHIEVEMENTS</a>
       <a href="#journey" onClick="{{ goTo }}" data-target="journey" style="{{ navStyles.journey }}">JOURNEY</a>
       <a href="#contact" onClick="{{ goTo }}" data-target="contact" style="{{ navStyles.contact }}">CONTACT</a>
     </div>
@@ -485,6 +486,29 @@
     </div>
   </section>
 
+  <!-- ================= ACHIEVEMENTS ================= -->
+  <section id="achievements" ref="{{ sectionRefs.achievements }}" style="position: relative; padding-bottom: 40px; box-sizing: border-box; overflow: hidden">
+
+    <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">ACHIEVEMENTS</div>
+
+    <div style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box" class="rt-role-grid">
+      <sc-for list="{{ achievements }}" as="item" hint-placeholder-count="2">
+        <div style="background: #FFFFFF; border-top: 16px solid {{ item.borderAccent }}; border-radius: 2px; overflow: hidden; padding: 24px">
+          <div style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.02em; color: #14161A; line-height: 1.1">{{ item.title }}</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; color: {{ item.accent }}; margin-top: 8px">{{ item.tags }}</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.65; color: #14161A; margin-top: 14px">{{ item.body }}</div>
+          <sc-if value="{{ item.hasImages }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px">
+              <sc-for list="{{ item.images }}" as="src" hint-placeholder-count="2">
+                <img src="{{ src }}" alt="{{ item.title }}" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; border: 1px solid rgba(20,22,26,0.14)" />
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
   <!-- ================= JOURNEY ================= -->
   <section id="journey" ref="{{ sectionRefs.journey }}" style="position: relative; min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; overflow: hidden">
 
@@ -718,7 +742,7 @@ const RAW_TOOLS = [
   // {
   //   title: 'ANALYTICS INTEGRATION', tags: 'UNREAL ENGINE · JSON · GAME ANALYTICS', accent: PALETTE.amber,
   //   banner: 'assets/professional/interactive-walkthrough/gallery-4-analytics.png', trailerId: 'StRz906EKm8', buildTime: '1 Month', hideDetailPage: true,
-  //   overview: 'A reusable analytics tool built into an existing production application. It feeds user retention, interest and engagement metrics into a game analytics dashboard, so clients can see how buyers behave and support data-driven sales and marketing.\n\nNew tracked events are added entirely through JSON, with no code or editor changes, making it reusable across applications rather than built for a single project. Shipped to the client dashboard within two months of scoping.'
+  //   overview: 'A reusable analytics tool built into an existing production application. It feeds user retention, interest and engagement metrics into a game analytics dashboard, so clients can see how buyers behave and support data-driven sales and marketing.\n\nNew tracked events are added entirely through JSON, with no code or editor changes, making it reusable across applications rather than built for a single project. Shipped to the client dashboard within two months of scoping.\n\nTeam recognition: recognised by the team for successfully delivering Analytics Integration using GameAnalytics, now being cited as a testimony for pitching the same approach to other developers and bringing in further projects.'
   // },
   {
     title: 'SYSTEM DIRECTORY SCANNER', tags: 'CMAKE · C++ · CLI TOOL', accent: '#B98BFF', detailPage: 'Project.dc.html', hideDetailPage: true,
@@ -752,6 +776,19 @@ const RAW_JAMS = [
     title: 'WIZARD DASH', tags: 'UNREAL ENGINE · 2D · LOCAL MULTIPLAYER', accent: PALETTE.violet, hideDetailPage: true,
     banner: 'assets/jams/wizard-dash/banner.png', trailerId: 'O4hC5ab5aCA', buildTime: '1 Week',
     overview: "WIZARD DASH is a 2D game built in Unreal Engine in a one-week game jam, made in collaboration with artists. Two wizards duel head-to-head, racing to collect the most magic wands before time runs out."
+  }
+];
+
+const RAW_ACHIEVEMENTS = [
+  {
+    title: 'FALMOUTH GAMES EXPO 2025', tags: 'SHOWCASE · FLESH & FURY: THE LAST ALIVE', accent: PALETTE.rose,
+    images: ['assets/achievements/games-expo/booth.jpg', 'assets/achievements/games-expo/flesh-fury-setup.jpg'],
+    body: "Invited to showcase Flesh & Fury: The Last Alive, a third-person shooter built in Unreal Engine 5.4 featuring rapid zombie hordes, time dilation, and multiple weapons, at the Falmouth University Games Expo 2025, alongside the university's Robotics & Computing showcase."
+  },
+  {
+    title: 'TEAM RECOGNITION — HOLO360', tags: 'PROPVR · INTERACTIVE HOLOGRAM APP', accent: PALETTE.teal,
+    images: [],
+    body: "Recognised by the PropVR team for building Holo360, an interactive hologram app for touch-screen devices and hologram displays that lets users load projects and rotate them as holographic buildings, singled out for completing it as a fresher on the team."
   }
 ];
 
@@ -876,7 +913,7 @@ class Component extends DCLogic {
 
   constructor(props) {
     super(props);
-    this.sectionRefs = { home: React.createRef(), expertise: React.createRef(), games: React.createRef(), prototypes: React.createRef(), systems: React.createRef(), tools: React.createRef(), jams: React.createRef(), journey: React.createRef(), contact: React.createRef() };
+    this.sectionRefs = { home: React.createRef(), expertise: React.createRef(), games: React.createRef(), prototypes: React.createRef(), systems: React.createRef(), tools: React.createRef(), jams: React.createRef(), achievements: React.createRef(), journey: React.createRef(), contact: React.createRef() };
     this.sharedBackdropRef = React.createRef();
     this.heroGlowRef = React.createRef();
     this.projectCardEls = [];
@@ -923,7 +960,7 @@ class Component extends DCLogic {
         }
 
         // which section is active for nav highlighting
-        const order = ['home', 'expertise', 'games', 'prototypes', 'systems', 'tools', 'jams', 'journey', 'contact'];
+        const order = ['home', 'expertise', 'games', 'prototypes', 'systems', 'tools', 'jams', 'achievements', 'journey', 'contact'];
         let active = 'home';
         for (const id of order) {
           const el = this.sectionRefs[id].current;
@@ -960,7 +997,7 @@ class Component extends DCLogic {
       background: active ? color : '#F2F1EF'
     });
 
-    const navOrder = ['home', 'expertise', 'games', 'prototypes', 'systems', 'tools', 'jams', 'journey', 'contact'];
+    const navOrder = ['home', 'expertise', 'games', 'prototypes', 'systems', 'tools', 'jams', 'achievements', 'journey', 'contact'];
     const navStyles = {};
     navOrder.forEach((id) => {
       navStyles[id] = this.state.activeSection === id ? { color: '#FFC857' } : { color: 'rgba(255,255,255,0.65)' };
@@ -1152,6 +1189,12 @@ class Component extends DCLogic {
       };
     });
 
+    const achievements = RAW_ACHIEVEMENTS.map((a) => ({
+      ...a,
+      hasImages: !!(a.images && a.images.length),
+      borderAccent: vividize(a.accent)
+    }));
+
     const milestones = MILESTONES.map((m, i) => {
       const left = i % 2 === 0;
       const active = i === this.state.journeyIndex;
@@ -1198,6 +1241,7 @@ class Component extends DCLogic {
       tools,
       gameplaySystems,
       jams,
+      achievements,
       milestones,
       featured,
       hasFeatured: !!featured
