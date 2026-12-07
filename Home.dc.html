@@ -188,14 +188,17 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">PROJECT_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+            <div style="position: absolute; top: 10px; left: 14px; right: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; row-gap: 5px">
               <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #FFFFFF; background: rgba(0,0,0,0.45); padding: 2px 6px; border-radius: 3px">{{ project.kindLabel }}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: #FFFFFF; background: rgba(0,0,0,0.45); padding: 3px 8px; border-radius: 3px">{{ project.kindLabel }}</span>
               <sc-if value="{{ project.inDevelopment }}" hint-placeholder-val="{{ false }}">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FFC857; padding: 2px 6px; border-radius: 3px">IN DEVELOPMENT</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #14161A; background: #FFC857; padding: 3px 8px; border-radius: 3px; white-space: nowrap">IN DEVELOPMENT</span>
               </sc-if>
               <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FF8A5B; padding: 3px 9px; border-radius: 3px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.35)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                  AI ASSISTED DEVELOPMENT
+                </span>
               </sc-if>
             </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
@@ -264,10 +267,13 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">SYSTEM_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+            <div style="position: absolute; top: 10px; left: 14px; right: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; row-gap: 5px">
               <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
               <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FF8A5B; padding: 3px 9px; border-radius: 3px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.35)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                  AI ASSISTED DEVELOPMENT
+                </span>
               </sc-if>
             </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
@@ -339,10 +345,13 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">TOOL_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+            <div style="position: absolute; top: 10px; left: 14px; right: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; row-gap: 5px">
               <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
               <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FF8A5B; padding: 3px 9px; border-radius: 3px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.35)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                  AI ASSISTED DEVELOPMENT
+                </span>
               </sc-if>
             </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
@@ -414,10 +423,13 @@
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">JAM_STILL / KEY ART</div>
             </sc-if>
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; display: flex; align-items: center; gap: 6px">
+            <div style="position: absolute; top: 10px; left: 14px; right: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; row-gap: 5px">
               <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
               <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; color: #14161A; background: #FF8A5B; padding: 2px 6px; border-radius: 3px">AI ASSISTED DEVELOPMENT</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FF8A5B; padding: 3px 9px; border-radius: 3px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.35)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                  AI ASSISTED DEVELOPMENT
+                </span>
               </sc-if>
             </div>
             <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
