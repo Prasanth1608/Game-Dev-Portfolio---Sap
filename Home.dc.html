@@ -426,12 +426,10 @@
             </div>
           </sc-if>
           <sc-if value="{{ item.hasQuotes }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px">
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px">
               <sc-for list="{{ item.quotes }}" as="quote" hint-placeholder-count="2">
-                <div style="background: #F7F6F4; border-radius: 3px; padding: 14px 16px; position: relative">
-                  <div style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: {{ item.accent }}; line-height: 1; opacity: 0.6">&ldquo;</div>
-                  <div style="font-family: 'Inter', sans-serif; font-style: italic; font-size: 13px; line-height: 1.5; color: #14161A; margin-top: 2px">{{ quote.text }}</div>
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: {{ item.accent }}; margin-top: 8px">— {{ quote.by }}</div>
+                <div style="background: #F7F6F4; border-left: 2px solid {{ item.accent }}; border-radius: 2px; padding: 8px 10px">
+                  <div style="font-family: 'Inter', sans-serif; font-style: italic; font-size: 12px; line-height: 1.4; color: #14161A">{{ quote.text }} <span style="font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 9.5px; letter-spacing: 0.06em; color: {{ item.accent }}">— {{ quote.by }}</span></div>
                 </div>
               </sc-for>
             </div>
@@ -723,8 +721,7 @@ const RAW_ACHIEVEMENTS = [
     body: "Recognised by the PropVR team for implementing Analytics Integration using GameAnalytics and successfully delivering it on production applications, bringing in more clients and projects based on its proven conversions, and now serving as a testimony for pitching the same approach to other developers.",
     quotes: [
       { text: "Props to Prasanth on implementing Analytics in our RT Application product using GameAnalytics and successfully delivering it. This will bring more projects based on their successful conversions through RT Application, and will be a testimony for pitching RT Application to other developers.", by: 'Team Lead' },
-      { text: "Awesome 😍😍", by: 'Product Manager' },
-      { text: "Can we implement the same for another client? They've been asking for this for a long time.", by: 'Product Manager' },
+      { text: "Awesome 😍😍 Can we implement the same for another client? They've been asking for this for a long time.", by: 'Product Manager' },
       { text: "Great job!! This is 🔥🔥🔥", by: 'CEO' }
     ]
   }
