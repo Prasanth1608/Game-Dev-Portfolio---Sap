@@ -130,48 +130,40 @@
     </div>
   </section>
 
-  <!-- ================= FEATURED (WindField, live on Fab) ================= -->
+  <!-- ================= FEATURED / SHIPPED PROJECTS ================= -->
   <sc-if value="{{ hasFeatured }}" hint-placeholder-val="{{ false }}">
-    <section id="featured" style="position: relative; padding: 0 40px 40px 40px; box-sizing: border-box; overflow: hidden">
-      <div style="position: relative; z-index: 2; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: {{ featured.textAccent }}; margin-bottom: 14px">FEATURED · LIVE PRODUCT</div>
-      <div class="rt-feat-grid" style="position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); background: #FFFFFF; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.2)">
+    <section id="featured" style="position: relative; padding: 20px 40px 40px 40px; box-sizing: border-box; overflow: hidden">
+      <div style="position: relative; z-index: 2; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A; margin-bottom: 6px">FEATURED PROJECTS</div>
+      <div style="position: relative; z-index: 2; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A8F98; margin-bottom: 28px">SHIPPED, RELEASED, OR LIVE IN PRODUCTION</div>
 
-        <!-- media: ambient looping trailer, no controls, falls back to key art -->
-        <div class="rt-feat-media" style="position: relative; aspect-ratio: 16 / 10; background: {{ featured.bannerBg }}; overflow: hidden">
-          <sc-if value="{{ featured.hasVideo }}" hint-placeholder-val="{{ true }}">
-            <iframe src="{{ featured.bannerVideoSrc }}" title="WindField trailer" tabindex="-1" style="position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; min-width: 177.8vh; min-height: 56.3vw; transform: translate(-50%, -50%); border: 0; pointer-events: none"></iframe>
-          </sc-if>
-        </div>
-
-        <!-- spec panel: Fab-listing style info sidebar -->
-        <div style="display: flex; flex-direction: column; gap: 14px; padding: 36px 32px; box-sizing: border-box">
-          <div style="display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #14161A; background: #6EE7C8; padding: 5px 11px; border-radius: 3px; width: fit-content">
-            <span style="width: 6px; height: 6px; border-radius: 50%; background: #14161A; display: inline-block"></span>
-            LIVE ON FAB
-          </div>
-          <div>
-            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 0.02em; line-height: 1; color: #14161A">{{ featured.title }}</div>
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: {{ featured.textAccent }}; margin-top: 6px">{{ featured.tags }}</div>
-          </div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.6; color: #14161A; opacity: 0.85">{{ featured.pitch }}</div>
-
-          <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid rgba(20,22,26,0.12); margin-top: 4px">
-            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(20,22,26,0.1); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em">
-              <span style="opacity: 0.55">ENGINE</span><span>UNREAL ENGINE 5</span>
+      <div style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1460px; margin: 0 auto; box-sizing: border-box" class="rt-grid3">
+        <sc-for list="{{ featuredProjects }}" as="p" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 4px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.12)">
+            <div style="position: relative; aspect-ratio: 16 / 10; background: {{ p.bannerBg }}">
+              <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, transparent 50%); pointer-events: none"></div>
+              <div style="position: absolute; top: 10px; left: 12px; display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; color: #14161A; background: {{ p.accent }}; padding: 3px 9px; border-radius: 3px">
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #14161A; display: inline-block"></span>
+                {{ p.status }}
+              </div>
+              <div style="position: absolute; left: 14px; bottom: 10px; right: 14px">
+                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.02em; line-height: 1; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">{{ p.title }}</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: {{ p.accent }}; margin-top: 5px">{{ p.tags }}</div>
+              </div>
             </div>
-            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(20,22,26,0.1); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em">
-              <span style="opacity: 0.55">TYPE</span><span>PLUGIN</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(20,22,26,0.1); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em">
-              <span style="opacity: 0.55">STATUS</span><span style="color: {{ featured.textAccent }}">AVAILABLE ON FAB</span>
+            <div style="display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 18px 18px 20px 18px; box-sizing: border-box">
+              <div style="font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.55; color: #14161A; opacity: 0.85; flex: 1">{{ p.pitch }}</div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <sc-if value="{{ p.isFab }}" hint-placeholder-val="{{ false }}">
+                  <a href="{{ p.fabUrl }}" target="_blank" rel="noopener" style="text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 0.08em; color: #14161A; background: #FFC857; padding: 10px 18px">BUY ON FAB →</a>
+                </sc-if>
+                <sc-if value="{{ p.isItch }}" hint-placeholder-val="{{ false }}">
+                  <a href="{{ p.itchUrl }}" target="_blank" rel="noopener" style="text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 0.08em; color: #FFFFFF; background: #14161A; padding: 10px 18px">PLAY ON ITCH.IO →</a>
+                </sc-if>
+                <a href="{{ p.detailHref }}" style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; color: #14161A; border: 1px solid rgba(20,22,26,0.25); padding: 9px 16px">VIEW FULL DETAILS ▸</a>
+              </div>
             </div>
           </div>
-
-          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px">
-            <a href="{{ featured.fabUrl }}" target="_blank" rel="noopener" style="text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.1em; color: #14161A; background: #FFC857; padding: 13px 24px">BUY ON FAB →</a>
-            <a href="{{ featured.detailHref }}" style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #14161A; border: 1px solid rgba(20,22,26,0.25); padding: 12px 22px">VIEW FULL DETAILS ▸</a>
-          </div>
-        </div>
+        </sc-for>
       </div>
     </section>
   </sc-if>
@@ -1208,16 +1200,25 @@ class Component extends DCLogic {
       };
     });
 
-    const wf = RAW_GAMEPLAY_SYSTEMS.find((t) => t.title === 'WIND FIELD');
-    const featured = wf ? {
-      ...wf,
-      textAccent: textAccent(wf.accent),
-      bannerBg: wf.banner ? `center / cover no-repeat url(${wf.banner}), linear-gradient(160deg, #0C1418, #050809)` : `linear-gradient(160deg, #0C1418, #050809)`,
-      bannerVideoSrc: wf.trailerId ? `https://www.youtube.com/embed/${wf.trailerId}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&playlist=${wf.trailerId}` : '',
-      hasVideo: !!wf.trailerId,
-      pitch: wf.overview.split('\n\n')[0],
-      detailHref: `ToolsProject.dc.html?slug=${wf.title.toLowerCase().replace(/\s+/g, '-')}`
-    } : null;
+    // Featured / shipped projects: a hand-picked set, not everything on the site.
+    const FEATURED_SOURCES = [
+      { title: 'WIND FIELD', list: RAW_GAMEPLAY_SYSTEMS, detailPage: 'ToolsProject.dc.html', cta: 'fab', status: 'LIVE ON FAB' },
+      { title: 'CLUCKMARE', list: RAW_PROJECTS, detailPage: 'Project.dc.html', cta: 'itch', status: 'RELEASED' },
+      { title: 'RESTAURANT TYCOON', list: RAW_PROTOTYPES, detailPage: 'PrototypeProject.dc.html', cta: 'none', status: 'IN DEVELOPMENT' }
+    ];
+    const featuredProjects = FEATURED_SOURCES.map((f) => {
+      const p = f.list.find((x) => x.title === f.title);
+      if (!p) return null;
+      return {
+        ...p,
+        status: f.status,
+        isFab: f.cta === 'fab', isItch: f.cta === 'itch',
+        textAccent: textAccent(p.accent),
+        bannerBg: p.banner ? `center / cover no-repeat url(${p.banner}), linear-gradient(160deg, #0C1418, #050809)` : `linear-gradient(160deg, #0C1418, #050809)`,
+        pitch: p.overview.split('\n\n')[0],
+        detailHref: `${p.detailPage || f.detailPage}?slug=${p.title.toLowerCase().replace(/\s+/g, '-')}`
+      };
+    }).filter(Boolean);
 
     return {
       sectionRefs: this.sectionRefs,
@@ -1243,8 +1244,8 @@ class Component extends DCLogic {
       jams,
       achievements,
       milestones,
-      featured,
-      hasFeatured: !!featured
+      featuredProjects,
+      hasFeatured: featuredProjects.length > 0
     };
   }
 }
