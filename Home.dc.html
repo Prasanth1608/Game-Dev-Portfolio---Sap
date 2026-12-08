@@ -36,9 +36,14 @@
     @keyframes ap-teleport-in { 0% { opacity: 0; transform: translate(-50%, -55%) scale(0.3); filter: brightness(3) saturate(2); } 55% { opacity: 1; transform: translate(-50%, -65%) scale(1.15); filter: brightness(1.6); } 100% { opacity: 1; transform: translate(-50%, -60%) scale(1); filter: brightness(1); } }
     @keyframes ap-idle-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @keyframes ap-scroll-bounce { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(8px); opacity: 1; } }
-    .rt-role-grid > div:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 16px); }
+    .rt-role-grid > div:last-child:nth-child(3n+1) { grid-column: 1 / -1; justify-self: center; width: calc(33.333% - 16px); }
+    @media (max-width: 1200px) {
+      .rt-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .rt-role-grid > div:last-child:nth-child(3n+1) { grid-column: auto !important; justify-self: stretch !important; width: auto !important; }
+      .rt-role-grid > div:last-child:nth-child(odd) { grid-column: 1 / -1 !important; justify-self: center !important; width: calc(50% - 12px) !important; }
+    }
     @media (max-width: 900px) {
-      .rt-role-grid > div:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
+      .rt-role-grid > div:last-child:nth-child(3n+1) { width: auto; justify-self: stretch; }
       .rt-nav-links { gap: 12px !important; font-size: 10.5px !important; flex-wrap: wrap !important; justify-content: flex-end !important; }
       .rt-grid3 { grid-template-columns: 1fr !important; }
       .rt-role-grid { grid-template-columns: 1fr !important; }
@@ -173,7 +178,7 @@
 
     <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">GAMES &amp; PROTOTYPES</div>
 
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
+    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
       <sc-for list="{{ works }}" as="project" hint-placeholder-count="3">
         <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
           <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
@@ -252,7 +257,7 @@
 
     <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">GAMEPLAY SYSTEMS</div>
 
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
+    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
       <sc-for list="{{ gameplaySystems }}" as="project" hint-placeholder-count="1">
         <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
           <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
@@ -330,7 +335,7 @@
 
     <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">TOOLS</div>
 
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
+    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
       <sc-for list="{{ tools }}" as="project" hint-placeholder-count="1">
         <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
           <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
@@ -408,7 +413,7 @@
 
     <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">GAME JAMS</div>
 
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
+    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
       <sc-for list="{{ jams }}" as="project" hint-placeholder-count="1">
         <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
           <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
