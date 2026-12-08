@@ -416,7 +416,7 @@
       <sc-for list="{{ achievements }}" as="item" hint-placeholder-count="2">
         <div style="background: #FFFFFF; border-top: 16px solid {{ item.borderAccent }}; border-radius: 2px; overflow: hidden; padding: 24px">
           <div style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.02em; color: #14161A; line-height: 1.1">{{ item.title }}</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; color: {{ item.accent }}; margin-top: 8px">{{ item.tags }}</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; color: {{ item.textAccent }}; margin-top: 8px">{{ item.tags }}</div>
           <div style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.65; color: #14161A; margin-top: 14px">{{ item.body }}</div>
           <sc-if value="{{ item.hasImages }}" hint-placeholder-val="{{ false }}">
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px">
@@ -429,7 +429,7 @@
             <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px">
               <sc-for list="{{ item.quotes }}" as="quote" hint-placeholder-count="2">
                 <div style="background: #F7F6F4; border-left: 2px solid {{ item.accent }}; border-radius: 2px; padding: 8px 10px">
-                  <div style="font-family: 'Inter', sans-serif; font-style: italic; font-size: 12px; line-height: 1.4; color: #14161A">{{ quote.text }} <span style="font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 9.5px; letter-spacing: 0.06em; color: {{ item.accent }}">— {{ quote.by }}</span></div>
+                  <div style="font-family: 'Inter', sans-serif; font-style: italic; font-size: 12px; line-height: 1.4; color: #14161A">{{ quote.text }} <span style="font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 9.5px; letter-spacing: 0.06em; color: {{ item.textAccent }}">— {{ quote.by }}</span></div>
                 </div>
               </sc-for>
             </div>
@@ -1130,7 +1130,8 @@ class Component extends DCLogic {
       ...a,
       hasImages: !!(a.images && a.images.length),
       hasQuotes: !!(a.quotes && a.quotes.length),
-      borderAccent: vividize(a.accent)
+      borderAccent: vividize(a.accent),
+      textAccent: textAccent(a.accent)
     }));
 
     const milestones = MILESTONES.map((m, i) => {
