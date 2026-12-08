@@ -425,6 +425,16 @@
               </sc-for>
             </div>
           </sc-if>
+          <sc-if value="{{ item.hasQuotes }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px">
+              <sc-for list="{{ item.quotes }}" as="quote" hint-placeholder-count="2">
+                <div style="background: #F7F6F4; border-radius: 3px; padding: 14px 16px; position: relative">
+                  <div style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: {{ item.accent }}; line-height: 1; opacity: 0.6">&ldquo;</div>
+                  <div style="font-family: 'Inter', sans-serif; font-style: italic; font-size: 13px; line-height: 1.5; color: #14161A; margin-top: 2px">{{ quote }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
       </sc-for>
     </div>
@@ -703,13 +713,14 @@ const RAW_JAMS = [
 const RAW_ACHIEVEMENTS = [
   {
     title: 'FALMOUTH GAMES EXPO 2025', tags: 'SHOWCASE · FLESH & FURY: THE LAST ALIVE', accent: PALETTE.rose,
-    images: ['assets/achievements/games-expo/booth.jpg', 'assets/achievements/games-expo/flesh-fury-setup.jpg'],
+    images: [],
     body: "Invited to showcase Flesh & Fury: The Last Alive, a first-person shooter built in Unreal Engine 5.4 featuring rapid zombie hordes, time dilation, and multiple weapons, at the Falmouth University Games Expo 2025, alongside the university's Robotics & Computing showcase."
   },
   {
     title: 'TEAM RECOGNITION — ANALYTICS INTEGRATION', tags: 'PROPVR · GAME ANALYTICS', accent: PALETTE.teal,
     images: [],
-    body: "Recognised by the PropVR team for implementing Analytics Integration using GameAnalytics and successfully delivering it on production applications, bringing in more clients and projects based on its proven conversions, and now serving as a testimony for pitching the same approach to other developers."
+    body: "Recognised by the PropVR team for implementing Analytics Integration using GameAnalytics and successfully delivering it on production applications, bringing in more clients and projects based on its proven conversions, and now serving as a testimony for pitching the same approach to other developers.",
+    quotes: ['Great job!! This is 🔥🔥🔥', 'Awesome 😍😍']
   }
 ];
 
@@ -1113,6 +1124,7 @@ class Component extends DCLogic {
     const achievements = RAW_ACHIEVEMENTS.map((a) => ({
       ...a,
       hasImages: !!(a.images && a.images.length),
+      hasQuotes: !!(a.quotes && a.quotes.length),
       borderAccent: vividize(a.accent)
     }));
 
