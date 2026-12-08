@@ -460,32 +460,23 @@ function vividize(hex) {
   return hslToHex(h, Math.min(0.85, s * 1.25 + 0.05), 0.62);
 }
 
+// Code screenshots removed from every step: WindField is a commercial product, source isn't shown.
 const STEP1_MEDIA = [
-  'assets/plugins/windfield/grid-build-code.png',
   'assets/plugins/windfield/grid-build-viewport.gif',
-  'assets/plugins/windfield/grid-setup-code.png',
   'assets/plugins/windfield/grid-build-result.png'
 ];
 const STEP2_MEDIA = [
-  'assets/plugins/windfield/cache-code-1.png',
-  'assets/plugins/windfield/cache-struct.png',
   'assets/plugins/windfield/cache-viewport.png',
   'assets/plugins/windfield/cache-viewport-2.png'
 ];
 const STEP3_MEDIA = [
-  'assets/plugins/windfield/march-code-1.png',
-  'assets/plugins/windfield/march-code-2.png',
   'assets/plugins/windfield/grid-march.gif',
   'assets/plugins/windfield/march-forward.gif'
 ];
 const STEP4_MEDIA = [
-  'assets/plugins/windfield/compare-code-1.png',
-  'assets/plugins/windfield/compare-code-2.png',
   'assets/plugins/windfield/compare-detection.gif'
 ];
 const STEP5_MEDIA = [
-  'assets/plugins/windfield/react-retire-code-1.png',
-  'assets/plugins/windfield/react-retire-code-2.png',
   'assets/plugins/windfield/react-retire-force.gif'
 ];
 
@@ -538,16 +529,20 @@ const RAW_TOOLS = [
       card(PALETTE[3], { num: '3', title: 'Cells March Forward', body: "Each cell's position is spawn point + (direction × distance traveled), vector addition, not a trace." }),
       card(PALETTE[4], { num: '4', title: "Compare, Don't Query", body: "Every tick, a cell's position is checked against cached objects using closest-point-on-box math, comparing numbers already in memory, never asking the Collision or Physics engine anything." }),
       card(PALETTE[5], { num: '5', title: 'React & Retire', body: 'On detection, the cell stops evaluating immediately, and if the object is eligible, a mass-aware force is applied. On hitting an obstacle, the wind cell does not die, it retires in place and stays still until the next wave starts.' })
-    ].map((s, i) => ({
-      ...s,
-      media: ((i === 2 || i === 3 || i === 4) ? [1, 2, 3] : [1, 2, 3, 4]).map((n) => ({
-        slotId: `wf-step${i + 1}-${n}`,
-        placeholder: `Drop image/GIF/code screenshot ${n} for this step`,
-        src: i === 0 ? STEP1_MEDIA[n - 1] : (i === 1 ? STEP2_MEDIA[n - 1] : (i === 2 ? STEP3_MEDIA[n - 1] : (i === 3 ? STEP4_MEDIA[n - 1] : (i === 4 ? STEP5_MEDIA[n - 1] : undefined)))),
-        span: ((i === 2 || i === 3 || i === 4) && n === 3) ? 2 : 1,
-        height: ((i === 2 || i === 3 || i === 4) && n === 3) ? 320 : 220
-      }))
-    })),
+    ].map((s, i) => {
+      const media = [STEP1_MEDIA, STEP2_MEDIA, STEP3_MEDIA, STEP4_MEDIA, STEP5_MEDIA][i];
+      const single = media.length === 1;
+      return {
+        ...s,
+        media: media.map((src, idx) => ({
+          slotId: `wf-step${i + 1}-${idx + 1}`,
+          placeholder: `Drop image/GIF ${idx + 1} for this step`,
+          src,
+          span: single ? 2 : 1,
+          height: single ? 320 : 220
+        }))
+      };
+    }),
     forceIntro: "Every wind hit resolves through Unreal's native AddForce, the engine's own mass-aware physics integration, not a hand-rolled substitute.",
     forceBullets: [
       "Force divides by the object's real mass internally, heavier objects resist automatically, no custom formula needed",
