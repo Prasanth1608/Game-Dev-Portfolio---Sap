@@ -208,7 +208,7 @@
               </sc-if>
             </div>
           </div>
-          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0 14px">
+          <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 5px; padding: 10px 10px 10px 14px; border-bottom: 1px solid {{ project.borderLight }}; overflow-x: auto">
             <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
             <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
@@ -216,16 +216,14 @@
             <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
             </sc-if>
-          </div>
-          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px 14px; margin-top: 2px; border-bottom: 1px solid {{ project.borderLight }}">
             <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3)">VIEW FULL DETAILS <span>▸</span></a>
+              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.35)">DETAILS <span>▸</span></a>
             </sc-if>
             <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
+              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
             </sc-if>
             <sc-if value="{{ project.liveUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH APP</a>
+              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH</a>
             </sc-if>
           </div>
           <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
@@ -288,7 +286,7 @@
               </sc-if>
             </div>
           </div>
-          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0 14px">
+          <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 5px; padding: 10px 10px 10px 14px; border-bottom: 1px solid {{ project.borderLight }}; overflow-x: auto">
             <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
             <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
@@ -296,16 +294,14 @@
             <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
             </sc-if>
-          </div>
-          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px 14px; margin-top: 2px; border-bottom: 1px solid {{ project.borderLight }}">
             <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3)">VIEW FULL DETAILS <span>▸</span></a>
+              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.35)">DETAILS <span>▸</span></a>
             </sc-if>
             <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
+              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
             </sc-if>
             <sc-if value="{{ project.liveUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH APP</a>
+              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH</a>
             </sc-if>
           </div>
           <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
@@ -368,7 +364,7 @@
               </sc-if>
             </div>
           </div>
-          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0 14px">
+          <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 5px; padding: 10px 10px 10px 14px; border-bottom: 1px solid {{ project.borderLight }}; overflow-x: auto">
             <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
             <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
@@ -376,13 +372,11 @@
             <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
             </sc-if>
-          </div>
-          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px 14px; margin-top: 2px; border-bottom: 1px solid {{ project.borderLight }}">
             <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3)">VIEW FULL DETAILS <span>▸</span></a>
+              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.35)">DETAILS <span>▸</span></a>
             </sc-if>
             <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
+              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
             </sc-if>
           </div>
           <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
@@ -934,11 +928,11 @@ class Component extends DCLogic {
 
   renderVals() {
     const tabStyle = (active, accent) => ({
-      fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', fontWeight: active ? '700' : '500', letterSpacing: '0.1em',
-      padding: '8px 14px', cursor: 'var(--cur-hover)', borderRadius: '4px', whiteSpace: 'nowrap',
-      color: active ? onColor(accent) : '#6B7178',
-      background: active ? vividize(accent) : '#EFEFEF',
-      border: active ? 'none' : '1px solid rgba(20,22,26,0.1)'
+      fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', fontWeight: '700', letterSpacing: '0.06em',
+      padding: '6px 9px', cursor: 'var(--cur-hover)', borderRadius: '4px', whiteSpace: 'nowrap',
+      color: active ? onColor(accent) : '#14161A',
+      background: active ? vividize(accent) : '#FFFFFF',
+      border: active ? 'none' : '1px solid rgba(20,22,26,0.35)'
     });
 
     const navOrder = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'achievements', 'journey', 'contact'];
