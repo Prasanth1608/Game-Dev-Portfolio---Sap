@@ -518,7 +518,7 @@ const RAW_TOOLS = [
     ].map((c, i) => ({ ...c, rightBorder: i % 2 === 0 ? '1px solid rgba(20,22,26,0.12)' : 'none' })),
     customizationNote: 'Every property above updates live in the editor through a built-in preview, no Play button required to see the result.',
     stats: [
-      card(PALETTE[0], { value: '< 3 ms', label: 'GAME THREAD COST', body: 'Full grid + caching, no physics activation' }),
+      card(PALETTE[0], { value: '< 3 ms', label: 'GAME THREAD COST', body: 'Full grid + caching, no physics queries for detection' }),
       card(PALETTE[4], { value: '200+', label: 'SIMULATING OBJECTS', body: 'Cached and reacting simultaneously' }),
       card(PALETTE[1], { value: 'ANY SIZE', label: 'FLEXIBLE GRID', body: 'Can occupy a large space with cheap cost' })
     ],
