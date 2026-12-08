@@ -76,7 +76,6 @@
       <a href="#home" onClick="{{ goTo }}" data-target="home" style="{{ navStyles.home }}">HOME</a>
       <a href="#expertise" onClick="{{ goTo }}" data-target="expertise" style="{{ navStyles.expertise }}">TECH STACKS</a>
       <a href="#gameplay" onClick="{{ goTo }}" data-target="gameplay" style="{{ navStyles.gameplay }}">GAMEPLAY</a>
-      <a href="#tools" onClick="{{ goTo }}" data-target="tools" style="{{ navStyles.tools }}">TOOLS</a>
       <a href="#jams" onClick="{{ goTo }}" data-target="jams" style="{{ navStyles.jams }}">GAME JAMS</a>
       <a href="#achievements" onClick="{{ goTo }}" data-target="achievements" style="{{ navStyles.achievements }}">ACHIEVEMENTS</a>
       <a href="#journey" onClick="{{ goTo }}" data-target="journey" style="{{ navStyles.journey }}">JOURNEY</a>
@@ -101,7 +100,7 @@
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0.45em; color: #F2F1EF">GAMEPLAY ENGINEER<span style="display: inline-block; width: 9px; height: 16px; background: #FFC857; vertical-align: middle; margin-left: 8px; animation: ap-blink 1s steps(1) infinite"></span></div>
         <div style="width: 46px; height: 1px; background: rgba(255,200,87,0.4)"></div>
       </div>
-      <a href="#games" onClick="{{ goTo }}" data-target="games" style="margin-top: 34px; pointer-events: auto; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.12em; background: #FFE600; color: #14161A; padding: 11px 26px; cursor: pointer" style-hover="background: #14161A; color: #FFE600">PRESS START ▸</a>
+      <a href="#gameplay" onClick="{{ goTo }}" data-target="gameplay" style="margin-top: 34px; pointer-events: auto; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.12em; background: #FFE600; color: #14161A; padding: 11px 26px; cursor: pointer" style-hover="background: #14161A; color: #FFE600">PRESS START ▸</a>
     </div>
 
     <div style="position: absolute; left: 0; right: 0; bottom: 78px; z-index: 8; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none">
@@ -191,84 +190,6 @@
               <sc-if value="{{ project.inDevelopment }}" hint-placeholder-val="{{ false }}">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #14161A; background: #FFC857; padding: 3px 8px; border-radius: 3px; white-space: nowrap">IN DEVELOPMENT</span>
               </sc-if>
-              <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
-                <span onClick="{{ openAiModal }}" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FF8A5B; padding: 3px 9px; border-radius: 3px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.35); cursor: var(--cur-hover)">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
-                  AI ASSISTED DEVELOPMENT ▸
-                </span>
-              </sc-if>
-            </div>
-            <div style="position: absolute; left: 16px; bottom: 10px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
-              <div>
-                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.02em; color: #FFFFFF; line-height: 1; text-shadow: 0 2px 20px rgba(0,0,0,0.8)">{{ project.title }}</div>
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: {{ project.accent }}; margin-top: 5px">{{ project.tags }}</div>
-              </div>
-              <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-                <a href="{{ project.detailHref }}" style="{{ project.playButtonStyle }}">VIEW →</a>
-              </sc-if>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; flex-wrap: nowrap; gap: 5px; padding: 10px 10px 10px 14px; border-bottom: 1px solid {{ project.borderLight }}; overflow-x: auto">
-            <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
-            <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
-              <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
-            </sc-if>
-            <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
-              <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
-            </sc-if>
-            <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.35)">DETAILS <span>▸</span></a>
-            </sc-if>
-            <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
-            </sc-if>
-            <sc-if value="{{ project.liveUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 6px 9px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH</a>
-            </sc-if>
-          </div>
-          <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
-            <div style="flex: 1; min-width: 200px; text-align: {{ project.tabTextAlign }}">
-              <sc-if value="{{ project.isOverview }}" hint-placeholder-val="{{ true }}">
-                <div style="font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.55; color: {{ project.onCard }}; white-space: pre-line">{{ project.overview }}</div>
-              </sc-if>
-              <sc-if value="{{ project.isTrailer }}" hint-placeholder-val="{{ false }}">
-                <sc-if value="{{ project.trailerId }}" hint-placeholder-val="{{ false }}">
-                  <div style="max-width: 100%; margin: 0 auto; aspect-ratio: 16/9; border: 1px solid {{ project.borderMid }}">
-                    <iframe src="{{ project.trailerEmbedSrc }}" title="Trailer" width="1280" height="720" style="width: 100%; height: 100%; border: 0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true"></iframe>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ project.noTrailer }}" hint-placeholder-val="{{ true }}">
-                  <div style="height: 140px; max-width: 100%; margin: 0 auto; background: #F2F1EF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: {{ project.onCard }}">TRAILER VIDEO — drop file here</div>
-                </sc-if>
-              </sc-if>
-              <sc-if value="{{ project.isGit }}" hint-placeholder-val="{{ false }}">
-                <a href="{{ project.gitUrl }}" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em; color: {{ project.onCard }}">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="5" r="2.4"></circle><circle cx="6" cy="19" r="2.4"></circle><circle cx="18" cy="9" r="2.4"></circle><path d="M6 7.4v9.2M18 11.4c0 3-3 4-7 4"></path></svg>
-                  {{ project.gitLabel }}
-                </a>
-              </sc-if>
-            </div>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <!-- ================= TOOLS ================= -->
-  <section id="tools" ref="{{ sectionRefs.tools }}" style="position: relative; padding-bottom: 40px; box-sizing: border-box; overflow: hidden">
-
-    <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">TOOLS</div>
-
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
-      <sc-for list="{{ tools }}" as="project" hint-placeholder-count="2">
-        <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
-          <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
-            <sc-if value="{{ project.noBanner }}" hint-placeholder-val="{{ false }}">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">TOOL_STILL / KEY ART</div>
-            </sc-if>
-            <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 45%); pointer-events: none"></div>
-            <div style="position: absolute; top: 10px; left: 14px; right: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; row-gap: 5px">
-              <span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.1em; color: {{ project.accent }}; background: rgba(0,0,0,0.45); padding: 2px 8px; border-radius: 3px">{{ project.index }}</span>
               <sc-if value="{{ project.aiAssisted }}" hint-placeholder-val="{{ false }}">
                 <span onClick="{{ openAiModal }}" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FF8A5B; padding: 3px 9px; border-radius: 3px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,0.35); cursor: var(--cur-hover)">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2.4"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5"></circle></svg>
@@ -675,25 +596,29 @@ const RAW_TOOLS = [
   //   banner: 'assets/professional/interactive-walkthrough/gallery-4-analytics.png', trailerId: 'StRz906EKm8', buildTime: '1 Month', hideDetailPage: true,
   //   overview: 'A reusable analytics tool built into an existing production application. It feeds user retention, interest and engagement metrics into a game analytics dashboard, so clients can see how buyers behave and support data-driven sales and marketing.\n\nNew tracked events are added entirely through JSON, with no code or editor changes, making it reusable across applications rather than built for a single project. Shipped to the client dashboard within two months of scoping.\n\nTeam recognition: recognised by the team for successfully delivering Analytics Integration using GameAnalytics, now being cited as a testimony for pitching the same approach to other developers and bringing in further projects.'
   // },
-  {
-    title: 'SYSTEM DIRECTORY SCANNER', tags: 'CMAKE · C++ · CLI TOOL', accent: '#B98BFF', detailPage: 'Project.dc.html', hideDetailPage: true,
-    banner: 'assets/software/directory-scanner/banner.png', trailerId: 'Qr3DdsiQHF0',
-    overview: 'System Directory Scanner is a C++17 command-line tool, built solo in 5 days, that scans any directory and reports each file\'s name, size, extension, type, and count, straight to the console or exported to CSV. Created with designers and artists in mind, for organising a smooth filesystem workflow across their projects.\n\nWhat makes it different: zero external dependencies, built entirely on std::filesystem and the C++ standard library, with a data-driven extension-to-type lookup table instead of scattered if-chains, so a new file type is one map entry away, not a rewrite. CLI commands are order-independent, and results can be exported to CSV or read straight from the console.',
-    gitUrl: 'https://gitlab.com/prasanth1608/system-directory-scanner'
-  },
+  // System Directory Scanner removed from the portfolio for now (detail page kept at
+  // Project.dc.html?slug=system-directory-scanner to share directly with hirers). Restore by uncommenting:
+  // {
+  //   title: 'SYSTEM DIRECTORY SCANNER', tags: 'CMAKE · C++ · CLI TOOL', accent: '#B98BFF', detailPage: 'Project.dc.html', hideDetailPage: true,
+  //   banner: 'assets/software/directory-scanner/banner.png', trailerId: 'Qr3DdsiQHF0',
+  //   overview: 'System Directory Scanner is a C++17 command-line tool, built solo in 5 days, that scans any directory and reports each file\'s name, size, extension, type, and count, straight to the console or exported to CSV. Created with designers and artists in mind, for organising a smooth filesystem workflow across their projects.\n\nWhat makes it different: zero external dependencies, built entirely on std::filesystem and the C++ standard library, with a data-driven extension-to-type lookup table instead of scattered if-chains, so a new file type is one map entry away, not a rewrite. CLI commands are order-independent, and results can be exported to CSV or read straight from the console.',
+  //   gitUrl: 'https://gitlab.com/prasanth1608/system-directory-scanner'
+  // },
   // Interactive Code Architecture Viewer removed for now — restore by uncommenting:
   // {
   //   title: 'INTERACTIVE CODE ARCHITECTURE VIEWER', tags: 'C++ · CLAUDE CODE · DEV TOOLING', accent: PALETTE.violet,
   //   banner: 'assets/tools/architecture-viewer/banner.png', trailerId: 'hy9voWFubKI', buildTime: '2 Days',
   //   overview: "INTERACTIVE CODE ARCHITECTURE VIEWER is a browser-based reference tool I built with Claude Code to make sense of a growing Unreal Engine C++ codebase at a glance, generated straight from my own source files instead of drawn by hand.\n\nWhat makes it different: it parses my C++ headers and source to build class cards, organised into categories like Actors and Components, each with its properties, functions and dependencies laid out. Selecting a class highlights what it depends on and what depends on it, so tracing a relationship takes a click instead of a search.\n\nWhy it exists: documenting and re-deriving architecture by hand was eating real development time. Every generated pass was cross-checked against the actual source before I trusted it, iterating on the prompt rather than the output."
   // },
-  {
-    title: 'PLAYER ACTIVITY VISUALISER', tags: 'PYTHON · WEB APP · DATA VISUALISATION', accent: PALETTE.blue,
-    banner: 'assets/tools/player-activity-visualiser/banner.png', buildTime: '5 Days',
-    gitUrl: 'https://github.com/Prasanth1608/Player-Journeys-battle-royale-telemetry-explorer',
-    liveUrl: 'https://player-journeys-telemetry-visualize-ivory.vercel.app/',
-    overview: "PLAYER ACTIVITY VISUALISER lets you explore where players move, fight, loot, and die across battle royale matches. Built specifically for level designers, this web app turns raw game telemetry into clear, interactive visualisations so you can inspect player behaviour quickly and easily. It reads a match's .nakama match-data files and turns them into a full, explorable view of that match, right in the browser.\n\nWhat makes it different: the real work is turning raw 3D world telemetry into a 2D map that lines up correctly, then surfacing the right filters and features on top of it, kill zones, loot zones, movement paths, so a designer can read player behaviour and spot design flaws directly, instead of wading through messy raw data and spreadsheets.\n\nEngineering Quality: built entirely with Claude Code in 5 days, after first researching and deliberately choosing the tech stack and design approach rather than defaulting to the familiar. Designed for scalability and robustness while staying lightweight, with room for future expansion, and well documented throughout. Python cleans and converts raw match data into Parquet offline, then exports to JSON for the web layer, with caching keeping the live, web-deployed app fast and light."
-  }
+  // Player Activity Visualiser removed from the portfolio for now (detail page kept at
+  // ToolsProject.dc.html?slug=player-activity-visualiser to share directly with hirers). Restore by uncommenting:
+  // {
+  //   title: 'PLAYER ACTIVITY VISUALISER', tags: 'PYTHON · WEB APP · DATA VISUALISATION', accent: PALETTE.blue,
+  //   banner: 'assets/tools/player-activity-visualiser/banner.png', buildTime: '5 Days',
+  //   gitUrl: 'https://github.com/Prasanth1608/Player-Journeys-battle-royale-telemetry-explorer',
+  //   liveUrl: 'https://player-journeys-telemetry-visualize-ivory.vercel.app/',
+  //   overview: "PLAYER ACTIVITY VISUALISER lets you explore where players move, fight, loot, and die across battle royale matches. Built specifically for level designers, this web app turns raw game telemetry into clear, interactive visualisations so you can inspect player behaviour quickly and easily. It reads a match's .nakama match-data files and turns them into a full, explorable view of that match, right in the browser.\n\nWhat makes it different: the real work is turning raw 3D world telemetry into a 2D map that lines up correctly, then surfacing the right filters and features on top of it, kill zones, loot zones, movement paths, so a designer can read player behaviour and spot design flaws directly, instead of wading through messy raw data and spreadsheets.\n\nEngineering Quality: built entirely with Claude Code in 5 days, after first researching and deliberately choosing the tech stack and design approach rather than defaulting to the familiar. Designed for scalability and robustness while staying lightweight, with room for future expansion, and well documented throughout. Python cleans and converts raw match data into Parquet offline, then exports to JSON for the web layer, with caching keeping the live, web-deployed app fast and light."
+  // }
 ];
 
 // Game jam entries. Optional per entry: banner (image path), trailerId (YouTube video id).
@@ -849,7 +774,7 @@ class Component extends DCLogic {
 
   constructor(props) {
     super(props);
-    this.sectionRefs = { home: React.createRef(), expertise: React.createRef(), gameplay: React.createRef(), tools: React.createRef(), jams: React.createRef(), achievements: React.createRef(), journey: React.createRef(), contact: React.createRef() };
+    this.sectionRefs = { home: React.createRef(), expertise: React.createRef(), gameplay: React.createRef(), jams: React.createRef(), achievements: React.createRef(), journey: React.createRef(), contact: React.createRef() };
     this.sharedBackdropRef = React.createRef();
     this.heroGlowRef = React.createRef();
     this.projectCardEls = [];
@@ -896,7 +821,7 @@ class Component extends DCLogic {
         }
 
         // which section is active for nav highlighting
-        const order = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'achievements', 'journey', 'contact'];
+        const order = ['home', 'expertise', 'gameplay', 'jams', 'achievements', 'journey', 'contact'];
         let active = 'home';
         for (const id of order) {
           const el = this.sectionRefs[id].current;
@@ -935,7 +860,7 @@ class Component extends DCLogic {
       border: active ? 'none' : '1px solid rgba(20,22,26,0.35)'
     });
 
-    const navOrder = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'achievements', 'journey', 'contact'];
+    const navOrder = ['home', 'expertise', 'gameplay', 'jams', 'achievements', 'journey', 'contact'];
     const navStyles = {};
     navOrder.forEach((id) => {
       navStyles[id] = this.state.activeSection === id ? { color: '#FFC857' } : { color: 'rgba(255,255,255,0.65)' };
