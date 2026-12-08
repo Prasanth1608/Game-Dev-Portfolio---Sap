@@ -208,7 +208,7 @@
               </sc-if>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 4px; padding: 10px 14px 0 14px; border-bottom: 1px solid {{ project.borderLight }}">
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0 14px">
             <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
             <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
@@ -216,14 +216,16 @@
             <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
             </sc-if>
+          </div>
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px 14px; margin-top: 2px; border-bottom: 1px solid {{ project.borderLight }}">
             <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; color: {{ project.onCard }}; background: #F2F1EF">VIEW FULL DETAILS <span>▸</span></a>
+              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3)">VIEW FULL DETAILS <span>▸</span></a>
             </sc-if>
             <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; margin-left: auto; color: #FFFFFF; background: #14161A">▶ PLAY</a>
+              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
             </sc-if>
             <sc-if value="{{ project.liveUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; margin-left: auto; color: #FFFFFF; background: #14161A">▶ LAUNCH APP</a>
+              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH APP</a>
             </sc-if>
           </div>
           <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
@@ -286,7 +288,7 @@
               </sc-if>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 4px; padding: 10px 14px 0 14px; border-bottom: 1px solid {{ project.borderLight }}">
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0 14px">
             <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
             <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
@@ -294,14 +296,16 @@
             <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
             </sc-if>
+          </div>
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px 14px; margin-top: 2px; border-bottom: 1px solid {{ project.borderLight }}">
             <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; color: {{ project.onCard }}; background: #F2F1EF">VIEW FULL DETAILS <span>▸</span></a>
+              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3)">VIEW FULL DETAILS <span>▸</span></a>
             </sc-if>
             <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; margin-left: auto; color: #FFFFFF; background: #14161A">▶ PLAY</a>
+              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
             </sc-if>
             <sc-if value="{{ project.liveUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; margin-left: auto; color: #FFFFFF; background: #14161A">▶ LAUNCH APP</a>
+              <a href="{{ project.liveUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ LAUNCH APP</a>
             </sc-if>
           </div>
           <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
@@ -364,7 +368,7 @@
               </sc-if>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 4px; padding: 10px 14px 0 14px; border-bottom: 1px solid {{ project.borderLight }}">
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px 0 14px">
             <div onClick="{{ project.selectOverview }}" style="{{ project.overviewTabStyle }}">OVERVIEW</div>
             <sc-if value="{{ project.hasVideo }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectTrailer }}" style="{{ project.trailerTabStyle }}">TRAILER</div>
@@ -372,11 +376,13 @@
             <sc-if value="{{ project.hasGitUrl }}" hint-placeholder-val="{{ true }}">
               <div onClick="{{ project.selectGit }}" style="{{ project.gitTabStyle }}">REPO</div>
             </sc-if>
+          </div>
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px 14px; margin-top: 2px; border-bottom: 1px solid {{ project.borderLight }}">
             <sc-if value="{{ project.showDetailLinks }}" hint-placeholder-val="{{ true }}">
-              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; color: {{ project.onCard }}; background: #F2F1EF">VIEW FULL DETAILS <span>▸</span></a>
+              <a href="{{ project.detailHref }}" style="display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3)">VIEW FULL DETAILS <span>▸</span></a>
             </sc-if>
             <sc-if value="{{ project.itchUrl }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 7px 11px; margin-left: auto; color: #FFFFFF; background: #14161A">▶ PLAY</a>
+              <a href="{{ project.itchUrl }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; margin-left: auto; color: {{ project.onCard }}; background: {{ project.accent }}">▶ PLAY</a>
             </sc-if>
           </div>
           <div style="padding: 12px 14px 14px 14px; min-height: {{ project.tabMinHeight }}; display: flex; justify-content: {{ project.tabJustify }}; align-items: {{ project.tabAlignItems }}; gap: 16px; flex-wrap: wrap">
@@ -927,10 +933,12 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const tabStyle = (active, color) => ({
-      fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', letterSpacing: '0.13em', padding: '7px 13px', cursor: 'var(--cur-hover)',
-      color: active ? '#FFFFFF' : '#14161A',
-      background: active ? color : '#F2F1EF'
+    const tabStyle = (active, accent) => ({
+      fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', fontWeight: active ? '700' : '500', letterSpacing: '0.1em',
+      padding: '8px 14px', cursor: 'var(--cur-hover)', borderRadius: '4px', whiteSpace: 'nowrap',
+      color: active ? onColor(accent) : '#6B7178',
+      background: active ? vividize(accent) : '#EFEFEF',
+      border: active ? 'none' : '1px solid rgba(20,22,26,0.1)'
     });
 
     const navOrder = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'achievements', 'journey', 'contact'];
@@ -970,9 +978,9 @@ class Component extends DCLogic {
         detailHref: `Project.dc.html?slug=${slug}`,
         hasVideo: !!p.trailerId, hasGitUrl: !!p.gitUrl, kindLabel: 'GAME',
         isOverview: tab === 'overview', isTrailer: tab === 'trailer', isGit: tab === 'git',
-        overviewTabStyle: tabStyle(tab === 'overview', '#14161A', cardBorder, '#14161A'),
-        trailerTabStyle: tabStyle(tab === 'trailer', '#14161A', cardBorder, '#14161A'),
-        gitTabStyle: tabStyle(tab === 'git', '#14161A', cardBorder, '#14161A'),
+        overviewTabStyle: tabStyle(tab === 'overview', p.accent),
+        trailerTabStyle: tabStyle(tab === 'trailer', p.accent),
+        gitTabStyle: tabStyle(tab === 'git', p.accent),
         playButtonStyle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '0.12em', color: '#FFFFFF', background: '#14161A', padding: '11px 26px', flex: 'none' },
         selectOverview: () => this.setProjectTab(i, 'overview'),
         selectTrailer: () => this.setProjectTab(i, 'trailer'),
@@ -1000,9 +1008,9 @@ class Component extends DCLogic {
         tabAlignItems: tab === 'git' ? 'center' : tab === 'overview' ? 'flex-start' : 'flex-end',
         tabTextAlign: tab === 'trailer' ? 'center' : 'left',
         isOverview: tab === 'overview', isTrailer: tab === 'trailer', isGit: tab === 'git',
-        overviewTabStyle: tabStyle(tab === 'overview', '#14161A', cardBorder, '#14161A'),
-        trailerTabStyle: tabStyle(tab === 'trailer', '#14161A', cardBorder, '#14161A'),
-        gitTabStyle: tabStyle(tab === 'git', '#14161A', cardBorder, '#14161A'),
+        overviewTabStyle: tabStyle(tab === 'overview', p.accent),
+        trailerTabStyle: tabStyle(tab === 'trailer', p.accent),
+        gitTabStyle: tabStyle(tab === 'git', p.accent),
         playButtonStyle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '0.12em', color: '#FFFFFF', background: '#14161A', padding: '11px 26px', flex: 'none' },
         selectOverview: () => this.setProtoTab(i, 'overview'),
         selectTrailer: () => this.setProtoTab(i, 'trailer'),
@@ -1055,9 +1063,9 @@ class Component extends DCLogic {
         tabAlignItems: tab === 'git' ? 'center' : tab === 'overview' ? 'flex-start' : 'flex-end',
         tabTextAlign: tab === 'trailer' ? 'center' : 'left',
         isOverview: tab === 'overview', isTrailer: tab === 'trailer', isGit: tab === 'git',
-        overviewTabStyle: tabStyle(tab === 'overview', '#14161A', cardBorder, '#14161A'),
-        trailerTabStyle: tabStyle(tab === 'trailer', '#14161A', cardBorder, '#14161A'),
-        gitTabStyle: tabStyle(tab === 'git', '#14161A', cardBorder, '#14161A'),
+        overviewTabStyle: tabStyle(tab === 'overview', p.accent),
+        trailerTabStyle: tabStyle(tab === 'trailer', p.accent),
+        gitTabStyle: tabStyle(tab === 'git', p.accent),
         playButtonStyle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '0.12em', color: '#FFFFFF', background: '#14161A', padding: '11px 26px', flex: 'none' },
         selectOverview: () => this.setToolTab(i, 'overview'),
         selectTrailer: () => this.setToolTab(i, 'trailer'),
@@ -1085,9 +1093,9 @@ class Component extends DCLogic {
         tabAlignItems: tab === 'git' ? 'center' : tab === 'overview' ? 'flex-start' : 'flex-end',
         tabTextAlign: tab === 'trailer' ? 'center' : 'left',
         isOverview: tab === 'overview', isTrailer: tab === 'trailer', isGit: tab === 'git',
-        overviewTabStyle: tabStyle(tab === 'overview', '#14161A', cardBorder, '#14161A'),
-        trailerTabStyle: tabStyle(tab === 'trailer', '#14161A', cardBorder, '#14161A'),
-        gitTabStyle: tabStyle(tab === 'git', '#14161A', cardBorder, '#14161A'),
+        overviewTabStyle: tabStyle(tab === 'overview', p.accent),
+        trailerTabStyle: tabStyle(tab === 'trailer', p.accent),
+        gitTabStyle: tabStyle(tab === 'git', p.accent),
         playButtonStyle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '0.12em', color: '#FFFFFF', background: '#14161A', padding: '11px 26px', flex: 'none' },
         selectOverview: () => this.setGsTab(i, 'overview'),
         selectTrailer: () => this.setGsTab(i, 'trailer'),
@@ -1115,9 +1123,9 @@ class Component extends DCLogic {
         tabAlignItems: tab === 'git' ? 'center' : tab === 'overview' ? 'flex-start' : 'flex-end',
         tabTextAlign: tab === 'trailer' ? 'center' : 'left',
         isOverview: tab === 'overview', isTrailer: tab === 'trailer', isGit: tab === 'git',
-        overviewTabStyle: tabStyle(tab === 'overview', '#14161A', cardBorder, '#14161A'),
-        trailerTabStyle: tabStyle(tab === 'trailer', '#14161A', cardBorder, '#14161A'),
-        gitTabStyle: tabStyle(tab === 'git', '#14161A', cardBorder, '#14161A'),
+        overviewTabStyle: tabStyle(tab === 'overview', p.accent),
+        trailerTabStyle: tabStyle(tab === 'trailer', p.accent),
+        gitTabStyle: tabStyle(tab === 'git', p.accent),
         playButtonStyle: { fontFamily: "'Bebas Neue', sans-serif", fontSize: '18px', letterSpacing: '0.12em', color: '#FFFFFF', background: '#14161A', padding: '11px 26px', flex: 'none' },
         selectOverview: () => this.setJamTab(i, 'overview'),
         selectTrailer: () => this.setJamTab(i, 'trailer'),
