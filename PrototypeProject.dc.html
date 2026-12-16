@@ -48,6 +48,7 @@
       <a href="Home.dc.html#expertise" style="color: rgba(255,255,255,0.65)" style-hover="color: #FFC857">TECH STACKS</a>
       <a href="Home.dc.html#gameplay" style="color: #FFC857">GAMEPLAY</a>
       <a href="Home.dc.html#jams" style="color: rgba(255,255,255,0.65)" style-hover="color: #FFC857">GAME JAMS</a>
+      <a href="Home.dc.html#professional" style="color: rgba(255,255,255,0.65)" style-hover="color: #FFC857">INTERACTIVE APPLICATIONS</a>
       <a href="Home.dc.html#achievements" style="color: rgba(255,255,255,0.65)" style-hover="color: #FFC857">ACHIEVEMENTS</a>
       <a href="Home.dc.html#journey" style="color: rgba(255,255,255,0.65)" style-hover="color: #FFC857">JOURNEY</a>
     </div>
@@ -455,34 +456,11 @@ const RAW_PROTOTYPES = [
             body: "The system is split across two classes by responsibility, each owning one half of the problem. AFire is the flame: it knows how to look for fuel, spread to it, and burn itself out. UBurnable is the fuel: it decides how its owner burns, for how long, and what happens to it as it does. The two never reach into each other's internals, they talk through a single call and a single event: AFire calls Ignite() on the UBurnable it finds, and UBurnable broadcasts OnBurnStateChanged when its state moves on, which AFire listens for to know when to start fading out.\n\nSpreading is this pair repeating itself outward. Every fire keeps overlapping the space just beyond it, and that overlap checks whatever it touches for a UBurnable component. Any actor that has one and isn't already burning gets a brand new AFire spawned onto it, which immediately starts sweeping from its own position. As long as a fire keeps finding burnable neighbours in reach, that chain keeps going on its own, object to object, with nothing deciding up front how far it's allowed to travel.\n\nEvery one of those spawned fires then drives its object through the same small state machine, Fresh, Burning, Collapsing, Burnt, using a radius that grows outward from the exact point it ignited and a tolerance that controls how long that growth takes. The logic is identical for every object: expand the radius until tolerance runs out, then move the state on. What differs per object is only the values behind that logic, not the logic itself."
           },
           {
-            heading: 'BURN LIFECYCLE & CHAR MATERIAL',
-            media: ['assets/prototypes/dynamic-fire-system/architecture/fig6-burn-timeline.png', 'assets/prototypes/dynamic-fire-system/architecture/fig7-char-material.png'],
-            body: "Once ignited, an object moves through four states in one direction only: Fresh, Burning, Collapsing, Burnt. Ignite() switches it to Burning immediately, so nothing can ever ignite the same object twice, by the time any other check looks at it that frame, it's already past Fresh.\n\nWhile Burning, the surface chars using one material, not a texture swap. Each tick, a BurnRadius grows outward from the exact point the fire touched, and anything inside that radius is lerped toward black. A layer of noise keeps the edge of that radius ragged and organic instead of a clean circle.\n\nTolerance is what paces all of this, and it's a measure of time, not size: a door and a small crate both finish charring in the same number of seconds, since BurnRadius grows in step with how much of that Tolerance has elapsed, not at a fixed speed. The ignition point is also tracked in local space and converted to world space every tick, so the char stays put even while the object is moving or falling.\n\nOnce Tolerance runs out, the object is fully black and moves on, to Collapsing if it has parts marked to fall, otherwise straight to Burnt.",
-            noteLabel: 'AI ASSISTANCE',
-            note: "The editor Python script that builds this material graph, the BurnOrigin/BurnRadius node setup and the noise-driven radial mask that turns pixels black outward from the ignition point, was generated with AI assistance, then reviewed and tuned by hand to fit this project's parameter names and material layout."
-          },
-          {
             heading: 'STRUCTURAL COLLAPSE',
             body: "Collapse reuses whatever mesh parts a designer already built rather than fracturing anything procedurally: any static mesh component tagged Collapsable is eligible to fall, and anything left untagged just stays put. The moment an object ignites, its hierarchy is flattened, every tagged part is re-parented directly under the root with its world transform kept intact. This matters because of how Chaos physics works: simulating a component welds everything attached beneath it into one rigid body, so a part still parented under another part would never fall on its own, it would just ride along with whatever it's attached to.\n\nOnce the object is fully charred and a short CollapseDelay has passed, a looping timer picks a random remaining part each interval and runs it through the same sequence: detach it, make it movable, shrink it slightly, rebuild its collision, switch it to simulated physics, then wake the rigid body. Each part is removed from the pending list the moment it starts falling, so nothing can ever be picked twice. Once Chaos reports a fallen part has gone to sleep, it's frozen in place, physics turned back off, collision set to query-only, so it settles into static debris that a player can still walk on but never push around. The last part falling is also what finally moves the object into the Burnt state, which is the signal that tells the fire itself to start fading out.",
             noteLabel: 'BUG FIX',
             note: "Shrinking a part makes Chaos rebuild its collision shape, and switching that same part to simulated physics in the same frame could reach the old, stale shape before the rebuild lands, the checkbox would say simulating, but the part just hung in the air. Explicitly rebuilding the physics state between the shrink and the simulate call makes the order deterministic and the bug goes away.",
             media: ['assets/prototypes/dynamic-fire-system/architecture/fig9-collapse-pipeline.png']
-          },
-          {
-            heading: 'DESIGNER PARAMETERS',
-            body: "Everything described above is exposed as tunable settings on the two components, so a designer gets very different fire behaviour out of the same two classes without ever opening the C++.",
-            points: [
-              "Tolerance controls how long, in seconds, an object takes to fully char, independent of its physical size",
-              "FireEffect lets an individual object swap in its own Niagara effect on ignition, e.g. small flames for paper versus large ones for wood",
-              "CollapseParts and its tag decide which mesh components are even eligible to fall once an object chars",
-              "CollapseDelay is the pause after an object finishes charring before its first part starts dropping",
-              "CollapseScale is how far a part visibly shrinks the instant it breaks off",
-              "FreezePartsDelay is how long a fallen part keeps simulating before it settles into static, walkable debris",
-              "RadiusScale and HalfHeightScale size the detection capsule relative to the exported particle, controlling how far a fire reaches",
-              "ParentScaleMultiplier sets how large a newly spread fire is relative to the parent fire it spread from",
-              "FadeDuration and a safety timeout control how a fire visually burns out once its object reaches Burnt"
-            ],
-            media: ['assets/prototypes/dynamic-fire-system/architecture/designer-parameters-table.png']
           }
         ]
       }

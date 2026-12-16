@@ -78,6 +78,7 @@
       <a href="#gameplay" onClick="{{ goTo }}" data-target="gameplay" style="{{ navStyles.gameplay }}">GAMEPLAY</a>
       <a href="#tools" onClick="{{ goTo }}" data-target="tools" style="{{ navStyles.tools }}">TOOLS</a>
       <a href="#jams" onClick="{{ goTo }}" data-target="jams" style="{{ navStyles.jams }}">GAME JAMS</a>
+      <a href="#professional" onClick="{{ goTo }}" data-target="professional" style="{{ navStyles.professional }}">INTERACTIVE APPLICATIONS</a>
       <a href="#achievements" onClick="{{ goTo }}" data-target="achievements" style="{{ navStyles.achievements }}">ACHIEVEMENTS</a>
       <a href="#journey" onClick="{{ goTo }}" data-target="journey" style="{{ navStyles.journey }}">JOURNEY</a>
       <a href="#contact" onClick="{{ goTo }}" data-target="contact" style="{{ navStyles.contact }}">CONTACT</a>
@@ -262,8 +263,8 @@
         <div style="text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.06em; color: #14161A">TOOLS</div>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 20px">
           <sc-for list="{{ tools }}" as="project" hint-placeholder-count="1">
-            <div ref="{{ project.setCardRef }}" style="flex: 1 1 260px; min-width: 260px; max-width: 100%; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
-              <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
+            <div ref="{{ project.setCardRef }}" style="flex: 1 1 260px; min-width: 260px; max-width: 92%; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
+              <div style="height: 182px; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
                 <sc-if value="{{ project.noBanner }}" hint-placeholder-val="{{ false }}">
                   <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #FFFFFF">TOOL_STILL / KEY ART</div>
                 </sc-if>
@@ -408,27 +409,43 @@
     </div>
   </section>
 
-  <!-- ================= PROFESSIONAL WORK (static PDF reel) ================= -->
+  <!-- ================= INTERACTIVE APPLICATIONS (embedded PDF reel) ================= -->
   <section id="professional" ref="{{ sectionRefs.professional }}" style="position: relative; padding-bottom: 40px; box-sizing: border-box; overflow: hidden">
 
-    <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">PROFESSIONAL WORK</div>
-    <div style="position: relative; z-index: 2; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A8F98; margin-top: 8px">REAL-TIME ARCHITECTURAL VISUALISATION · PORTFOLIO / REEL 2026</div>
+    <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">INTERACTIVE APPLICATIONS</div>
+    <div style="position: relative; z-index: 2; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A8F98; margin-top: 8px">REAL-TIME ARCHITECTURAL VISUALISATION · PORTFOLIO / REEL</div>
 
-    <div style="position: relative; z-index: 2; max-width: 900px; margin: 28px auto 0 auto; padding: 0 40px; box-sizing: border-box">
-      <div style="background: #FFFFFF; border-top: 16px solid #CBB9EF; border-radius: 2px; padding: 28px; box-sizing: border-box">
-        <div style="display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap">
-          <div style="flex: none; width: 54px; height: 54px; border-radius: 6px; background: #14161A; display: flex; align-items: center; justify-content: center">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#CBB9EF" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><text x="7" y="17" font-size="6" fill="#CBB9EF" stroke="none" font-family="monospace">PDF</text></svg>
+    <div style="position: relative; z-index: 2; max-width: 1300px; margin: 28px auto 0 auto; padding: 0 40px; box-sizing: border-box">
+      <div style="background: #FFFFFF; border-top: 16px solid #CBB9EF; border-radius: 2px; padding: 24px; box-sizing: border-box">
+        <div style="display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin-bottom: 18px">
+          <div style="flex: none; width: 44px; height: 44px; border-radius: 6px; background: #14161A; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBB9EF" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
           </div>
           <div style="flex: 1; min-width: 220px">
-            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.02em; color: #14161A; line-height: 1.15">UE Developer — ArchViz Portfolio / Reel 2026</div>
-            <div style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.6; color: #14161A; opacity: 0.85; margin-top: 10px">A collection of interactive architectural experiences, built in Unreal Engine using data-driven design for reusable, scalable production pipelines, covering interactive 3D applications, analytics integration, Holo360 network replication, and ArchViz sandbox tooling.</div>
+            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.02em; color: #14161A; line-height: 1.15">UE Developer — ArchViz Portfolio / Reel</div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.55; color: #14161A; opacity: 0.85; margin-top: 8px">A collection of interactive architectural experiences, built in Unreal Engine using data-driven design for reusable, scalable production pipelines, covering interactive 3D applications, analytics integration, Holo360 network replication, and ArchViz sandbox tooling.</div>
           </div>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px">
-          <a href="assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.08em; color: #14161A; background: #CBB9EF; padding: 11px 22px">VIEW FULL PDF →</a>
-          <a href="assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf" download style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; color: #14161A; border: 1px solid rgba(20,22,26,0.3); padding: 11px 22px">⭳ DOWNLOAD PDF</a>
+        <div style="position: relative; background: #F2F1EF; border: 1px solid rgba(20,22,26,0.12); border-radius: 2px; min-height: 420px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+          <sc-if value="{{ pdfLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98">LOADING PDF…</div>
+          </sc-if>
+          <sc-if value="{{ pdfError }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98; text-align: center; padding: 30px">Couldn't load the preview — use the download link below.</div>
+          </sc-if>
+          <canvas ref="{{ pdfCanvasRef }}" style="max-width: 100%; height: auto; box-shadow: 0 2px 18px rgba(0,0,0,0.18)"></canvas>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px">
+          <button onClick="{{ pdfPrevPage }}" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3); padding: 8px 14px; border-radius: 3px">◂ PREV</button>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #14161A">PAGE {{ pdfPageNum }} / {{ pdfNumPages }}</div>
+          <button onClick="{{ pdfNextPage }}" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3); padding: 8px 14px; border-radius: 3px">NEXT ▸</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px">
+          <a href="assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; border: 1px solid rgba(20,22,26,0.3); padding: 9px 16px; border-radius: 3px">⤢ OPEN IN NEW TAB</a>
+          <a href="assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf" download style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #CBB9EF; padding: 9px 16px; border-radius: 3px">⭳ DOWNLOAD PDF</a>
         </div>
       </div>
     </div>
@@ -624,7 +641,7 @@ const RAW_SKILL_GROUPS = [
     label: 'TOOLS & WORKFLOW', accent: PALETTE.violet,
     items: [
       { name: 'GITHUB', icon: DEVICON('github/github-original') },
-      { name: 'GIT BASH', icon: 'https://cdn.simpleicons.org/gnubash' },
+      { name: 'GIT BASH', icon: 'https://cdn.simpleicons.org/gitforwindows' },
       { name: 'NOTION', icon: DEVICON('notion/notion-original') },
       { name: 'MIRO', icon: 'https://cdn.simpleicons.org/miro' },
       { name: 'CMAKE', icon: 'https://cdn.simpleicons.org/cmake' }
@@ -646,6 +663,11 @@ const RAW_PROJECTS = [
     title: 'CLUCKMARE', tags: 'UNREAL ENGINE 5 · C++ · SHOOTER', accent: PALETTE.mauve,
     banner: 'assets/games/cluckmare/banner.jpg', trailerId: 'AKqoDcYymbk', gitUrl: 'https://gitlab.com/prasanth1608/cluckmare', itchUrl: 'https://prasanth1608.itch.io/cluckmare', buildTime: '3 Months',
     overview: 'CLUCKMARE is a first-person shooter built in Unreal Engine 5.4, fighting through a nightmare chicken factory with dual weapon types and escalating AI waves. Built solo as the sole programmer on a 5-person team.\n\nWhat makes it different: enemies that visibly grow with every hit, a hacking mini-game with a guaranteed non-repeating key sequence, and a single shared component driving damage, health, and weapons for both enemies and the player, instead of duplicated logic across each.\n\nEngineering Quality: built on component-composition architecture with the Enhanced Input System, AIController + Behavior Trees, and TSubclassOf data-driven spawning. Optimised memory by avoiding hard references, cutting 1.92GB off the map size. Held a steady 60+ fps throughout the game.'
+  },
+  {
+    title: 'TARGET ARENA : MULTIPLAYER SHOOTER', tags: 'UNREAL ENGINE 5 · C++ · LAN MULTIPLAYER', accent: PALETTE.blue,
+    banner: 'assets/games/target-arena/banner.png',
+    overview: "TARGET ARENA is a 2-player LAN multiplayer shooter built in Unreal Engine 5, where two players host or join a session, compete to hit targets within a timed round, and see identical, server-replicated scores and a winner at the end."
   }
 ];
 
@@ -829,27 +851,27 @@ function vividize(hex) {
   return hslToHex(h, Math.min(0.85, s * 1.25 + 0.05), 0.62);
 }
 function renderOverviewParas(paragraphs, accent, offset) {
-  const nodes = [];
-  paragraphs.forEach((para, j) => {
+  return paragraphs.map((para, j) => {
     const i = j + offset;
-    if (i > 0) nodes.push('\n\n');
     const m = para.match(/^([A-Za-z][A-Za-z\s]{2,40}:)\s*/);
-    if (m) {
-      nodes.push(React.createElement('span', { key: `lead-${i}`, style: { color: accent } }, m[1]));
-      nodes.push(para.slice(m[0].length - 1));
-    } else {
-      nodes.push(para);
-    }
+    const children = m
+      ? [React.createElement('span', { key: `lead-${i}`, style: { color: accent } }, m[1]), para.slice(m[0].length - 1)]
+      : [para];
+    return React.createElement('div', { key: `para-${i}`, style: i > 0 ? { marginTop: '14px' } : null }, ...children);
   });
-  return nodes;
 }
 // Card overview: shows only the first paragraph; the rest expands on demand.
-function CollapsibleOverview({ text, accent }) {
+function CollapsibleOverview({ text, accent, btnAccent }) {
   const [open, setOpen] = React.useState(false);
   const paragraphs = (text || '').split('\n\n');
   const first = renderOverviewParas(paragraphs.slice(0, 1), accent, 0);
   const rest = paragraphs.slice(1);
-  if (!rest.length) return React.createElement(React.Fragment, null, ...first);
+  const firstBlock = React.createElement('div', {
+    key: 'first-wrap',
+    style: open ? {} : { display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' },
+  }, ...first);
+  if (!rest.length) return firstBlock;
+  const btn = btnAccent || accent;
   const toggle = React.createElement('span', {
     key: 'toggle',
     role: 'button',
@@ -857,15 +879,15 @@ function CollapsibleOverview({ text, accent }) {
     'aria-expanded': open,
     onClick: (e) => { e.stopPropagation(); setOpen(!open); },
     onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); } },
-    style: { display: 'block', marginTop: '8px', fontFamily: "'JetBrains Mono', monospace", fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.08em', color: accent, cursor: 'var(--cur-hover, pointer)', whiteSpace: 'nowrap', userSelect: 'none' },
+    style: { display: 'inline-flex', alignItems: 'center', marginTop: '12px', fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', fontWeight: 700, letterSpacing: '0.08em', color: onColor(btn), background: btn, padding: '7px 14px', borderRadius: '3px', cursor: 'var(--cur-hover, pointer)', whiteSpace: 'nowrap', userSelect: 'none', boxShadow: '0 1px 2px rgba(0,0,0,0.15)' },
   }, open ? 'SHOW LESS ▴' : 'READ MORE ▾');
   return React.createElement(React.Fragment, null,
-    ...first,
+    firstBlock,
     ...(open ? renderOverviewParas(rest, accent, 1) : []),
-    toggle);
+    React.createElement('div', { key: 'toggle-row', style: { marginTop: '2px', textAlign: 'center' } }, toggle));
 }
-function overviewWithLeads(text, accent) {
-  return React.createElement(CollapsibleOverview, { text, accent });
+function overviewWithLeads(text, accent, btnAccent) {
+  return React.createElement(CollapsibleOverview, { text, accent, btnAccent });
 }
 function bgFromRgbFlat(r, g, b, alpha, dark) {
   const rr = Math.round(r), rg = Math.round(g), rb = Math.round(b);
@@ -897,14 +919,21 @@ class Component extends DCLogic {
     gsTabs: RAW_GAMEPLAY_SYSTEMS.map(() => 'overview'),
     jamTabs: RAW_JAMS.map(() => 'overview'),
     activeSection: 'home',
-    showAiModal: false
+    showAiModal: false,
+    pdfPageNum: 1,
+    pdfNumPages: 0,
+    pdfLoading: true,
+    pdfError: false
   };
 
   constructor(props) {
     super(props);
-    this.sectionRefs = { home: React.createRef(), expertise: React.createRef(), gameplay: React.createRef(), tools: React.createRef(), jams: React.createRef(), achievements: React.createRef(), journey: React.createRef(), contact: React.createRef() };
+    this.sectionRefs = { home: React.createRef(), expertise: React.createRef(), gameplay: React.createRef(), tools: React.createRef(), jams: React.createRef(), professional: React.createRef(), achievements: React.createRef(), journey: React.createRef(), contact: React.createRef() };
     this.sharedBackdropRef = React.createRef();
     this.heroGlowRef = React.createRef();
+    this.pdfCanvasRef = React.createRef();
+    this.pdfDoc = null;
+    this.pdfLoadStarted = false;
     this.projectCardEls = [];
     this.protoCardEls = [];
     this.roleCardEls = [];
@@ -922,6 +951,56 @@ class Component extends DCLogic {
   setJamTab(i, tab) { this.setState((s) => { const t = s.jamTabs.slice(); t[i] = tab; return { jamTabs: t }; }); }
   openAiModal(e) { if (e) e.stopPropagation(); this.setState({ showAiModal: true }); }
   closeAiModal() { this.setState({ showAiModal: false }); }
+
+  ensurePdfJs(cb) {
+    if (window.pdfjsLib) { cb(); return; }
+    if (!this.pdfScriptPromise) {
+      this.pdfScriptPromise = new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        script.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          resolve(true);
+        };
+        script.onerror = (e) => { console.error('pdf.js script failed to load', e); resolve(false); };
+        document.body.appendChild(script);
+      });
+    }
+    this.pdfScriptPromise.then((ok) => { if (ok) cb(); else this.setState({ pdfError: true, pdfLoading: false }); });
+  }
+
+  loadPdf() {
+    if (this.pdfLoadStarted) return;
+    this.pdfLoadStarted = true;
+    this.ensurePdfJs(() => {
+      window.pdfjsLib.getDocument('assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf').promise.then((doc) => {
+        this.pdfDoc = doc;
+        this.setState({ pdfNumPages: doc.numPages, pdfLoading: false });
+        this.renderPdfPage(1);
+      }).catch((err) => { console.error('pdf.js getDocument failed', err); this.setState({ pdfError: true, pdfLoading: false }); });
+    });
+  }
+
+  renderPdfPage(num) {
+    if (!this.pdfDoc) return;
+    this.pdfDoc.getPage(num).then((page) => {
+      const canvas = this.pdfCanvasRef.current;
+      if (!canvas) return;
+      const parentWidth = canvas.parentElement.clientWidth || 700;
+      const base = page.getViewport({ scale: 1 });
+      const scale = Math.min(2, parentWidth / base.width);
+      const viewport = page.getViewport({ scale });
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+      page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+        this.setState({ pdfPageNum: num });
+      });
+    });
+  }
+
+  pdfPrevPage() { if (this.state.pdfPageNum > 1) this.renderPdfPage(this.state.pdfPageNum - 1); }
+  pdfNextPage() { if (this.state.pdfPageNum < this.state.pdfNumPages) this.renderPdfPage(this.state.pdfPageNum + 1); }
 
   goToId(id) {
     const el = this.sectionRefs[id] && this.sectionRefs[id].current;
@@ -949,7 +1028,7 @@ class Component extends DCLogic {
         }
 
         // which section is active for nav highlighting
-        const order = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'achievements', 'journey', 'contact'];
+        const order = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'professional', 'achievements', 'journey', 'contact'];
         let active = 'home';
         for (const id of order) {
           const el = this.sectionRefs[id].current;
@@ -971,12 +1050,20 @@ class Component extends DCLogic {
       });
       this.heroGlowObserver.observe(this.heroGlowRef.current);
     }
+
+    if (window.IntersectionObserver && this.sectionRefs.professional.current) {
+      this.pdfObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) this.loadPdf(); });
+      });
+      this.pdfObserver.observe(this.sectionRefs.professional.current);
+    }
   }
 
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.heroGlowObserver) this.heroGlowObserver.disconnect();
+    if (this.pdfObserver) this.pdfObserver.disconnect();
   }
 
   renderVals() {
@@ -988,7 +1075,7 @@ class Component extends DCLogic {
       border: active ? 'none' : '1px solid rgba(20,22,26,0.35)'
     });
 
-    const navOrder = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'achievements', 'journey', 'contact'];
+    const navOrder = ['home', 'expertise', 'gameplay', 'tools', 'jams', 'professional', 'achievements', 'journey', 'contact'];
     const navStyles = {};
     navOrder.forEach((id) => {
       navStyles[id] = this.state.activeSection === id ? { color: '#FFC857' } : { color: 'rgba(255,255,255,0.65)' };
@@ -1009,7 +1096,7 @@ class Component extends DCLogic {
       const cardBorder = 'rgba(20,22,26,0.1)';
       return {
         showDetailLinks: p.hideDetailPage !== true,
-        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent)), setCardRef: (el) => { this.projectCardEls[i] = el; },
+        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent), vividize(p.accent)), setCardRef: (el) => { this.projectCardEls[i] = el; },
         borderStrong: hexToRgba(p.accent, 0.45), borderMid: cardBorder, borderLight: cardBorder,
         textAccent: textAccent(p.accent),
         cardBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(p.accent),
@@ -1039,7 +1126,7 @@ class Component extends DCLogic {
       const tab = this.state.protoTabs[i];
       const cardBorder = 'rgba(20,22,26,0.1)';
       return {
-        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent)), setCardRef: (el) => { this.protoCardEls[i] = el; },
+        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent), vividize(p.accent)), setCardRef: (el) => { this.protoCardEls[i] = el; },
         showDetailLinks: p.hideDetailPage !== true,
         detailHref: `PrototypeProject.dc.html?slug=${p.title.toLowerCase().replace(/\s+/g, '-')}`,
         borderStrong: hexToRgba(p.accent, 0.45), borderMid: cardBorder, borderLight: cardBorder,
@@ -1095,7 +1182,7 @@ class Component extends DCLogic {
       const cardBorder = 'rgba(20,22,26,0.1)';
       return {
         showDetailLinks: p.hideDetailPage !== true,
-        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent)), setCardRef: (el) => { this.toolCardEls[i] = el; },
+        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent), vividize(p.accent)), setCardRef: (el) => { this.toolCardEls[i] = el; },
         borderStrong: hexToRgba(p.accent, 0.45), borderMid: cardBorder, borderLight: cardBorder,
         textAccent: textAccent(p.accent),
         cardBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(p.accent),
@@ -1125,7 +1212,7 @@ class Component extends DCLogic {
       const cardBorder = 'rgba(20,22,26,0.1)';
       return {
         showDetailLinks: p.hideDetailPage !== true,
-        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent)), setCardRef: (el) => { this.gsCardEls[i] = el; },
+        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent), vividize(p.accent)), setCardRef: (el) => { this.gsCardEls[i] = el; },
         borderStrong: hexToRgba(p.accent, 0.45), borderMid: cardBorder, borderLight: cardBorder,
         textAccent: textAccent(p.accent),
         cardBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(p.accent),
@@ -1155,7 +1242,7 @@ class Component extends DCLogic {
       const cardBorder = 'rgba(20,22,26,0.1)';
       return {
         showDetailLinks: p.hideDetailPage !== true,
-        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent)), setCardRef: (el) => { this.jamCardEls[i] = el; },
+        ...p, overview: overviewWithLeads(p.overview, textAccent(p.accent), vividize(p.accent)), setCardRef: (el) => { this.jamCardEls[i] = el; },
         borderStrong: hexToRgba(p.accent, 0.45), borderMid: cardBorder, borderLight: cardBorder,
         textAccent: textAccent(p.accent),
         cardBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(p.accent),
@@ -1228,6 +1315,13 @@ class Component extends DCLogic {
       openAiModal: (e) => this.openAiModal(e),
       closeAiModal: () => this.closeAiModal(),
       stopClick: (e) => e.stopPropagation(),
+      pdfCanvasRef: this.pdfCanvasRef,
+      pdfPageNum: this.state.pdfPageNum,
+      pdfNumPages: this.state.pdfNumPages,
+      pdfLoading: this.state.pdfLoading,
+      pdfError: this.state.pdfError,
+      pdfPrevPage: () => this.pdfPrevPage(),
+      pdfNextPage: () => this.pdfNextPage(),
       showAiModal: this.state.showAiModal,
       aiDevFlow: AI_DEV_FLOW,
       sharedBackdropRef: this.sharedBackdropRef,
