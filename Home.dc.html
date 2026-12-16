@@ -177,7 +177,7 @@
 
     <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">GAMEPLAY</div>
 
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
+    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
       <sc-for list="{{ gameplay }}" as="project" hint-placeholder-count="3">
         <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
           <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
@@ -405,6 +405,32 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ================= PROFESSIONAL WORK (static PDF reel) ================= -->
+  <section id="professional" ref="{{ sectionRefs.professional }}" style="position: relative; padding-bottom: 40px; box-sizing: border-box; overflow: hidden">
+
+    <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">PROFESSIONAL WORK</div>
+    <div style="position: relative; z-index: 2; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8A8F98; margin-top: 8px">REAL-TIME ARCHITECTURAL VISUALISATION · PORTFOLIO / REEL 2026</div>
+
+    <div style="position: relative; z-index: 2; max-width: 900px; margin: 28px auto 0 auto; padding: 0 40px; box-sizing: border-box">
+      <div style="background: #FFFFFF; border-top: 16px solid #CBB9EF; border-radius: 2px; padding: 28px; box-sizing: border-box">
+        <div style="display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap">
+          <div style="flex: none; width: 54px; height: 54px; border-radius: 6px; background: #14161A; display: flex; align-items: center; justify-content: center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#CBB9EF" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><text x="7" y="17" font-size="6" fill="#CBB9EF" stroke="none" font-family="monospace">PDF</text></svg>
+          </div>
+          <div style="flex: 1; min-width: 220px">
+            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.02em; color: #14161A; line-height: 1.15">UE Developer — ArchViz Portfolio / Reel 2026</div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.6; color: #14161A; opacity: 0.85; margin-top: 10px">A collection of interactive architectural experiences, built in Unreal Engine using data-driven design for reusable, scalable production pipelines, covering interactive 3D applications, analytics integration, Holo360 network replication, and ArchViz sandbox tooling.</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px">
+          <a href="assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.08em; color: #14161A; background: #CBB9EF; padding: 11px 22px">VIEW FULL PDF →</a>
+          <a href="assets/professional/UE-Developer-ArchViz-Portfolio-2026.pdf" download style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; color: #14161A; border: 1px solid rgba(20,22,26,0.3); padding: 11px 22px">⭳ DOWNLOAD PDF</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -802,10 +828,10 @@ function vividize(hex) {
   const [h, s, l] = hexToHsl(hex);
   return hslToHex(h, Math.min(0.85, s * 1.25 + 0.05), 0.62);
 }
-function overviewWithLeads(text, accent) {
-  const paragraphs = (text || '').split('\n\n');
+function renderOverviewParas(paragraphs, accent, offset) {
   const nodes = [];
-  paragraphs.forEach((para, i) => {
+  paragraphs.forEach((para, j) => {
+    const i = j + offset;
     if (i > 0) nodes.push('\n\n');
     const m = para.match(/^([A-Za-z][A-Za-z\s]{2,40}:)\s*/);
     if (m) {
@@ -816,6 +842,30 @@ function overviewWithLeads(text, accent) {
     }
   });
   return nodes;
+}
+// Card overview: shows only the first paragraph; the rest expands on demand.
+function CollapsibleOverview({ text, accent }) {
+  const [open, setOpen] = React.useState(false);
+  const paragraphs = (text || '').split('\n\n');
+  const first = renderOverviewParas(paragraphs.slice(0, 1), accent, 0);
+  const rest = paragraphs.slice(1);
+  if (!rest.length) return React.createElement(React.Fragment, null, ...first);
+  const toggle = React.createElement('span', {
+    key: 'toggle',
+    role: 'button',
+    tabIndex: 0,
+    'aria-expanded': open,
+    onClick: (e) => { e.stopPropagation(); setOpen(!open); },
+    onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); } },
+    style: { display: 'block', marginTop: '8px', fontFamily: "'JetBrains Mono', monospace", fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.08em', color: accent, cursor: 'var(--cur-hover, pointer)', whiteSpace: 'nowrap', userSelect: 'none' },
+  }, open ? 'SHOW LESS ▴' : 'READ MORE ▾');
+  return React.createElement(React.Fragment, null,
+    ...first,
+    ...(open ? renderOverviewParas(rest, accent, 1) : []),
+    toggle);
+}
+function overviewWithLeads(text, accent) {
+  return React.createElement(CollapsibleOverview, { text, accent });
 }
 function bgFromRgbFlat(r, g, b, alpha, dark) {
   const rr = Math.round(r), rg = Math.round(g), rb = Math.round(b);
