@@ -116,22 +116,52 @@
   <!-- ================= EXPERTISE ================= -->
   <section id="expertise" ref="{{ sectionRefs.expertise }}" style="position: relative; box-sizing: border-box; overflow: hidden; padding-bottom: 24px">
 
-    <div style="position: relative; z-index: 2; text-align: center; padding: 40px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.06em">TECH STACKS</div>
+    <div style="position: relative; z-index: 2; max-width: 1460px; margin: 0 auto; padding: 40px 40px 0 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 
-    <div style="position: relative; z-index: 2; max-width: 1140px; width: 100%; margin: 0 auto; padding: 16px 40px 0 40px; box-sizing: border-box">
-      <sc-for list="{{ skillGroups }}" as="group" hint-placeholder-count="4">
-        <div style="margin-top: 20px">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: #14161A; text-align: center; margin-bottom: 10px; opacity: 0.55">{{ group.label }}</div>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
-            <sc-for list="{{ group.items }}" as="skill" hint-placeholder-count="4">
-              <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-top: 4px solid {{ skill.borderAccent }}; border-radius: 4px; padding: 10px 16px">
-                <img src="{{ skill.iconUrl }}" alt="{{ skill.name }}" width="26" height="26" style="width: 26px; height: 26px; flex: none" />
-                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 0.03em; color: #14161A; white-space: nowrap">{{ skill.name }}</div>
+      <div style="flex: 1 1 620px; min-width: 320px">
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.06em; text-align: left">TECH STACKS</div>
+        <div style="margin-top: 16px">
+          <sc-for list="{{ skillGroups }}" as="group" hint-placeholder-count="4">
+            <div style="margin-top: 20px">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: #14161A; text-align: left; margin-bottom: 10px; opacity: 0.55">{{ group.label }}</div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px">
+                <sc-for list="{{ group.items }}" as="skill" hint-placeholder-count="4">
+                  <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-top: 4px solid {{ skill.borderAccent }}; border-radius: 4px; padding: 10px 16px">
+                    <img src="{{ skill.iconUrl }}" alt="{{ skill.name }}" width="26" height="26" style="width: 26px; height: 26px; flex: none" />
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 0.03em; color: #14161A; white-space: nowrap">{{ skill.name }}</div>
+                  </div>
+                </sc-for>
               </div>
-            </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 320px; max-width: 380px; min-width: 300px">
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.06em; text-align: left">CV / RESUME</div>
+        <div style="background: #FFFFFF; border-top: 16px solid #FFC857; border-radius: 2px; padding: 20px; box-sizing: border-box; margin-top: 16px">
+          <div style="position: relative; background: #F2F1EF; border: 1px solid rgba(20,22,26,0.12); border-radius: 2px; min-height: 340px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+            <sc-if value="{{ cvLoading }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98">LOADING CV…</div>
+            </sc-if>
+            <sc-if value="{{ cvError }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8A8F98; text-align: center; padding: 30px">Couldn't load the preview — use the download link below.</div>
+            </sc-if>
+            <canvas ref="{{ cvCanvasRef }}" style="max-width: 100%; height: auto; box-shadow: 0 2px 18px rgba(0,0,0,0.18)"></canvas>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px">
+            <button onClick="{{ cvPrevPage }}" style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3); padding: 7px 12px; border-radius: 3px">◂ PREV</button>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; color: #14161A">PAGE {{ cvPageNum }} / {{ cvNumPages }}</div>
+            <button onClick="{{ cvNextPage }}" style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FFFFFF; border: 1px solid rgba(20,22,26,0.3); padding: 7px 12px; border-radius: 3px">NEXT ▸</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px">
+            <a href="assets/cv/resume.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; border: 1px solid rgba(20,22,26,0.3); padding: 8px 14px; border-radius: 3px">⤢ OPEN IN NEW TAB</a>
+            <a href="assets/cv/resume.pdf" download style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #14161A; background: #FFC857; padding: 8px 14px; border-radius: 3px">⭳ DOWNLOAD CV</a>
           </div>
         </div>
-      </sc-for>
+      </div>
     </div>
   </section>
 
@@ -923,7 +953,11 @@ class Component extends DCLogic {
     pdfPageNum: 1,
     pdfNumPages: 0,
     pdfLoading: true,
-    pdfError: false
+    pdfError: false,
+    cvPageNum: 1,
+    cvNumPages: 0,
+    cvLoading: true,
+    cvError: false
   };
 
   constructor(props) {
@@ -934,6 +968,9 @@ class Component extends DCLogic {
     this.pdfCanvasRef = React.createRef();
     this.pdfDoc = null;
     this.pdfLoadStarted = false;
+    this.cvCanvasRef = React.createRef();
+    this.cvDoc = null;
+    this.cvLoadStarted = false;
     this.projectCardEls = [];
     this.protoCardEls = [];
     this.roleCardEls = [];
@@ -1002,6 +1039,39 @@ class Component extends DCLogic {
   pdfPrevPage() { if (this.state.pdfPageNum > 1) this.renderPdfPage(this.state.pdfPageNum - 1); }
   pdfNextPage() { if (this.state.pdfPageNum < this.state.pdfNumPages) this.renderPdfPage(this.state.pdfPageNum + 1); }
 
+  loadCv() {
+    if (this.cvLoadStarted) return;
+    this.cvLoadStarted = true;
+    this.ensurePdfJs(() => {
+      window.pdfjsLib.getDocument('assets/cv/resume.pdf').promise.then((doc) => {
+        this.cvDoc = doc;
+        this.setState({ cvNumPages: doc.numPages, cvLoading: false });
+        this.renderCvPage(1);
+      }).catch((err) => { console.error('cv pdf.js getDocument failed', err); this.setState({ cvError: true, cvLoading: false }); });
+    });
+  }
+
+  renderCvPage(num) {
+    if (!this.cvDoc) return;
+    this.cvDoc.getPage(num).then((page) => {
+      const canvas = this.cvCanvasRef.current;
+      if (!canvas) return;
+      const parentWidth = canvas.parentElement.clientWidth || 400;
+      const base = page.getViewport({ scale: 1 });
+      const scale = Math.min(2, parentWidth / base.width);
+      const viewport = page.getViewport({ scale });
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+      page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+        this.setState({ cvPageNum: num });
+      });
+    });
+  }
+
+  cvPrevPage() { if (this.state.cvPageNum > 1) this.renderCvPage(this.state.cvPageNum - 1); }
+  cvNextPage() { if (this.state.cvPageNum < this.state.cvNumPages) this.renderCvPage(this.state.cvPageNum + 1); }
+
   goToId(id) {
     const el = this.sectionRefs[id] && this.sectionRefs[id].current;
     if (!el) return;
@@ -1057,6 +1127,13 @@ class Component extends DCLogic {
       });
       this.pdfObserver.observe(this.sectionRefs.professional.current);
     }
+
+    if (window.IntersectionObserver && this.sectionRefs.expertise.current) {
+      this.cvObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) this.loadCv(); });
+      });
+      this.cvObserver.observe(this.sectionRefs.expertise.current);
+    }
   }
 
   componentWillUnmount() {
@@ -1064,6 +1141,7 @@ class Component extends DCLogic {
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.heroGlowObserver) this.heroGlowObserver.disconnect();
     if (this.pdfObserver) this.pdfObserver.disconnect();
+    if (this.cvObserver) this.cvObserver.disconnect();
   }
 
   renderVals() {
@@ -1322,6 +1400,13 @@ class Component extends DCLogic {
       pdfError: this.state.pdfError,
       pdfPrevPage: () => this.pdfPrevPage(),
       pdfNextPage: () => this.pdfNextPage(),
+      cvCanvasRef: this.cvCanvasRef,
+      cvPageNum: this.state.cvPageNum,
+      cvNumPages: this.state.cvNumPages,
+      cvLoading: this.state.cvLoading,
+      cvError: this.state.cvError,
+      cvPrevPage: () => this.cvPrevPage(),
+      cvNextPage: () => this.cvNextPage(),
       showAiModal: this.state.showAiModal,
       aiDevFlow: AI_DEV_FLOW,
       sharedBackdropRef: this.sharedBackdropRef,
