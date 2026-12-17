@@ -208,8 +208,10 @@
 
     <div style="position: relative; z-index: 2; text-align: center; padding: 60px 40px 0 40px; font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 0.06em; color: #14161A">GAMEPLAY</div>
 
-    <div class="rt-role-grid" style="position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
-      <sc-for list="{{ gameplay }}" as="project" hint-placeholder-count="3">
+    <div style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; padding: 24px 40px 0 40px; max-width: 1460px; margin: 0 auto; box-sizing: border-box">
+    <sc-for list="{{ gameplayGroups }}" as="group" hint-placeholder-count="2">
+    <div class="rt-role-grid" style="display: grid; grid-template-columns: {{ group.gridCols }}; align-items: start; gap: 24px">
+      <sc-for list="{{ group.items }}" as="project" hint-placeholder-count="3">
         <div ref="{{ project.setCardRef }}" style="min-width: 0; background: {{ project.cardBg }}; border-top: 16px solid {{ project.borderAccent }}; border-radius: 2px; overflow: hidden">
           <div style="aspect-ratio: 16 / 8; background: {{ project.bannerBg }}; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid {{ project.borderMid }}; position: relative">
             <sc-if value="{{ project.noBanner }}" hint-placeholder-val="{{ false }}">
@@ -282,6 +284,8 @@
           </div>
         </div>
       </sc-for>
+    </div>
+    </sc-for>
     </div>
   </section>
 
@@ -693,11 +697,6 @@ const RAW_PROJECTS = [
     title: 'CLUCKMARE', tags: 'UNREAL ENGINE 5 · C++ · SHOOTER', accent: PALETTE.mauve,
     banner: 'assets/games/cluckmare/banner.jpg', trailerId: 'AKqoDcYymbk', gitUrl: 'https://gitlab.com/prasanth1608/cluckmare', itchUrl: 'https://prasanth1608.itch.io/cluckmare', buildTime: '3 Months',
     overview: 'CLUCKMARE is a first-person shooter built in Unreal Engine 5.4, fighting through a nightmare chicken factory with dual weapon types and escalating AI waves. Built solo as the sole programmer on a 5-person team.\n\nWhat makes it different: enemies that visibly grow with every hit, a hacking mini-game with a guaranteed non-repeating key sequence, and a single shared component driving damage, health, and weapons for both enemies and the player, instead of duplicated logic across each.\n\nEngineering Quality: built on component-composition architecture with the Enhanced Input System, AIController + Behavior Trees, and TSubclassOf data-driven spawning. Optimised memory by avoiding hard references, cutting 1.92GB off the map size. Held a steady 60+ fps throughout the game.'
-  },
-  {
-    title: 'TARGET ARENA : MULTIPLAYER SHOOTER', tags: 'UNREAL ENGINE 5 · C++ · LAN MULTIPLAYER', accent: PALETTE.blue,
-    banner: 'assets/games/target-arena/banner.png',
-    overview: "TARGET ARENA is a 2-player LAN multiplayer shooter built in Unreal Engine 5, where two players host or join a session, compete to hit targets within a timed round, and see identical, server-replicated scores and a winner at the end."
   }
 ];
 
@@ -725,6 +724,11 @@ const RAW_PROTOTYPES = [
     title: 'LYRA ZOMBIE SURVIVAL', tags: 'UNREAL ENGINE 5 · C++ · GAS · LYRA FRAMEWORK', accent: PALETTE.teal,
     banner: 'assets/prototypes/lyra-zombie-survival/banner.png', trailerId: 'r_0XnifpJ-s',
     overview: "LYRA ZOMBIE SURVIVAL extends Epic Games' Lyra Starter Game with an original zombie survival game mode, built on top of its existing framework rather than beside it. I designed independent zombie enemy classes and behaviours, then extended Lyra's Gameplay Ability System (GAS) implementation by duplicating and modifying its existing Gameplay Abilities (GA) and Gameplay Effects (GE) to drive zombie combat, integrating them into Lyra's existing weapon, damage, and gameplay attribute systems.\n\nWhat makes it different: Lyra ships as a large, production-scale reference codebase with its own conventions running through GAS, its ability sets, and its ability system component wiring. Before writing a single line of gameplay code, I had to read through that codebase closely enough to actually understand how its systems fit together. The survival mode went in as a genuinely new game mode, with new enemies, new abilities and new effects, without rewriting or breaking any of Lyra's existing player character, weapon, UI, or attribute systems. Everything that shipped with Lyra still works exactly as it did before, zombie survival just sits on top of it."
+  },
+  {
+    title: 'TARGET ARENA : MULTIPLAYER SHOOTER', tags: 'UNREAL ENGINE 5 · C++ · LAN MULTIPLAYER', accent: PALETTE.blue,
+    banner: 'assets/games/target-arena/banner.png',
+    overview: "TARGET ARENA is a 2-player LAN multiplayer shooter built in Unreal Engine 5, where two players host or join a session, compete to hit targets within a timed round, and see identical, server-replicated scores and a winner at the end."
   }
 ];
 
@@ -732,15 +736,15 @@ const RAW_PROTOTYPES = [
 // detailPage points each entry back at whichever template file still holds its full breakdown content.
 const RAW_GAMEPLAY_SYSTEMS = [
   {
-    title: 'DYNAMIC FIRE SYSTEM', tags: 'UNREAL ENGINE 5 · C++ · NIAGARA · CHAOS PHYSICS', accent: PALETTE.rose, detailPage: 'PrototypeProject.dc.html', aiAssisted: true,
-    banner: 'assets/prototypes/dynamic-fire-system/banner.png', trailerId: 'OVh105VYLOw',
-    overview: 'DYNAMIC FIRE SYSTEM is a gameplay system built in Unreal Engine 5 where fire spreads from object to object on its own, chars what it touches, and brings structures down piece by piece, driven by two small C++ classes and a single material.\n\nWhat makes it different: spread is driven by the simulation itself, a Niagara particle system exports its live particle data straight into C++, which sweeps for burnable neighbours and ignites them, so a bigger or wilder fire naturally reaches further with no scripted spread volumes. Designers here can tweak values to make the best and believable fire, with just a few settings.'
-  },
-  {
     title: 'WIND FIELD', tags: 'UNREAL ENGINE · C++ · PLUGIN', accent: PALETTE.orange, detailPage: 'ToolsProject.dc.html', aiAssisted: true,
     banner: 'assets/plugins/windfield/card-thumbnail.png', trailerId: 'SLXdYUJeqb4', buildTime: '4 Months',
     fabUrl: 'https://www.fab.com/listings/e5496656-6142-490f-8578-316b3eb8cca4?lang=en',
     overview: 'WindField is a dynamic gameplay system delivered as an Unreal Engine 5 plugin, bringing physically reactive wind to any level in minutes, drag, drop, and the environment starts moving. Built for designers and artists who need believable environmental motion without hand-rolling a wind system from scratch.\n\nWhat makes it different: WindField is fully obstacle-aware, detecting geometry and breaking around it, without a single raytrace or per-tick collision query. Every interaction runs on pure math-based grid and vector calculations instead, keeping it highly optimised enough to simulate 200+ objects at under 3ms on the game thread.\n\nEngineering Quality: built on solid OOP architecture with dedicated error handling and debugging strategies for long-term maintainability, developed end-to-end following Agile practices, from first prototype through iterative polish.'
+  },
+  {
+    title: 'DYNAMIC FIRE SYSTEM', tags: 'UNREAL ENGINE 5 · C++ · NIAGARA · CHAOS PHYSICS', accent: PALETTE.rose, detailPage: 'PrototypeProject.dc.html', aiAssisted: true,
+    banner: 'assets/prototypes/dynamic-fire-system/banner.png', trailerId: 'OVh105VYLOw',
+    overview: 'DYNAMIC FIRE SYSTEM is a gameplay system built in Unreal Engine 5 where fire spreads from object to object on its own, chars what it touches, and brings structures down piece by piece, driven by two small C++ classes and a single material.\n\nWhat makes it different: spread is driven by the simulation itself, a Niagara particle system exports its live particle data straight into C++, which sweeps for burnable neighbours and ignites them, so a bigger or wilder fire naturally reaches further with no scripted spread volumes. Designers here can tweak values to make the best and believable fire, with just a few settings.'
   }
 ];
 
@@ -814,8 +818,8 @@ const MILESTONES = [
   { year: '2022', tag: 'FIRST JOB', accent: PALETTE.amber, text: 'Followed by my first game, I became more enthusiastic about building further prototypes and games to learn game dev concepts, built a portfolio within 6 months of learning, and landed my first job as a Unity developer, choosing among 3 offers from studios.' },
   { year: '2023', tag: 'TURNING POINT', accent: PALETTE.rose, text: "This was my career's next turning point, the time I explored Unreal Engine and was impressed by its quality and capabilities. I started to learn Unreal and C++, and landed an Unreal developer role at a studio." },
   { year: '2024', tag: 'EDUCATION', accent: PALETTE.violet, text: 'This was an education-focused period in my career. I started exploring game dev opportunities internationally, chose a UK university for a Master\'s in Game Programming, and started my course in September 2024.' },
-  { year: '2025', tag: 'OWN STUDIO', accent: PALETTE.blue, text: 'I\'ve been learning core Unreal, programming principles, and building games, tools and projects, both personally and academically. I successfully finished my Master\'s in Game Programming, and after graduating, started my own game studio.' },
-  { year: '2026', tag: 'NOW', accent: PALETTE.orange, text: 'At EnigmaLoom, we\'ve launched a plugin on Fab, and are currently working on Restaurant Tycoon, intended for release on Steam.' }
+  { year: '2025', tag: 'SPECIALIZED', accent: PALETTE.blue, text: 'I\'ve been learning core Unreal, programming principles, and building games, tools and projects, both personally and academically. I successfully finished my Master\'s in Game Programming.' },
+  { year: '2026', tag: 'NOW', accent: PALETTE.orange, text: 'Started working at EnigmaLoom, delivering a plugin on Fab and building Restaurant Tycoon, intended for release on Steam.' }
 ];
 
 function hexToRgba(hex, alpha) {
@@ -1415,7 +1419,11 @@ class Component extends DCLogic {
       skillGroups,
       projects,
       prototypes,
-      gameplay: [...projects, ...prototypes, ...gameplaySystems],
+      gameplay: [...projects, ...gameplaySystems, ...prototypes],
+      gameplayGroups: [
+        { gridCols: 'repeat(3, minmax(0, 1fr))', items: [...projects, ...gameplaySystems] },
+        { gridCols: 'repeat(4, minmax(0, 1fr))', items: prototypes }
+      ],
       tools,
       roles,
       gameplaySystems,

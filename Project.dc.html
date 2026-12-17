@@ -267,21 +267,6 @@ const RAW_PROJECTS = [
     ],
   },
   {
-    title: 'TARGET ARENA : MULTIPLAYER SHOOTER',
-    tags: 'UNREAL ENGINE 5 · C++ · LAN MULTIPLAYER',
-    accent: '#A9CDEC',
-    banner: 'assets/games/target-arena/banner.png',
-    ctaText: 'Curious about the networking?',
-    overview: "TARGET ARENA is a 2-player LAN multiplayer shooter built in Unreal Engine 5, where two players host or join a session, compete to hit targets within a timed round, and see identical, server-replicated scores and a winner at the end. Every shot, hit and score update is validated on the server and replicated out to both machines, so neither client can fake a result.",
-    technicalSections: [
-      { heading: 'ARCHITECTURE', chips: ['GameMode — server only', 'GameState — replicated match phase/timer', 'PlayerState — replicated per-player hits', 'Weapon — replicated fire + hit FX', 'Target — hit validation', 'UMG Widgets — per-client, event-driven'] },
-      { heading: 'HOST AND JOIN', body: "Two players host or join a LAN session through Unreal's Online Subsystem Null, a direct LAN connection between two machines, no internet matchmaking or third-party service involved." },
-      { heading: 'FIRE LOGIC — SERVER-SIDE', body: "A client only ever sends intent to fire through a Server RPC. The server validates the match phase, runs the actual hit trace, and multicasts the result back to every client, so a client can never fake a hit." },
-      { heading: 'TIMER, HITS & PHASE REPLICATION', body: "Match phase and the round timer live on GameState, replicated to every client as one shared source of truth. Each player's hit count lives on their own PlayerState instead, so it survives a respawn and stays tied to the player rather than whichever pawn they currently control." },
-      { heading: 'SCOREBOARD', body: "UMG widgets on every client read directly from the replicated GameState and PlayerState values and update live through bound events, no polling, so both players always see an identical, synced scoreboard." }
-    ],
-  },
-  {
     title: 'OPENGL GAME',
     tags: 'OPENGL · C++ · GRAPHICS APIS',
     accent: '#FFC857',
