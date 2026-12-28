@@ -348,13 +348,13 @@ const RAW_PROTOTYPES = [
             wide: true
           },
           {
-            heading: 'DECOUPLED LISTENERS FOR UI, SFX & VFX',
+            heading: 'DELEGATES FOR GAMEPLAY FEEDBACK',
             body: "Gameplay classes broadcast delegates (OnTimerCompleted, OnStationInteracted, OnTimerUpdated, and others) without ever holding a reference to whoever's listening — UI, SFX, VFX, or any Blueprint-side logic binds in wherever it's actually needed. A class never needs to know who's listening, or how many listeners there are, so new presentation or feedback can be wired up without touching the underlying gameplay logic at all.",
             media: ['assets/prototypes/restaurant-tycoon/decoupled-listeners-1.png', 'assets/prototypes/restaurant-tycoon/decoupled-listeners-2.png'],
             wide: true
           },
           {
-            heading: 'REUSABLE INTERACTION INTERFACE',
+            heading: 'ONE INTERFACE FOR EVERY INTERACTION',
             body: 'Every interactable actor — stations, slots, world items, tables — implements one interface, IInteractable::Interact(), with over 15 separate implementations today, each overriding it with exactly the logic its own actor needs, from starting a cook timer to handing an item back to the player. Scalable and reusable stays the core principle throughout: new station and slot types grow out of a shared base by overriding its logic rather than rewriting it.',
             media: ['assets/prototypes/restaurant-tycoon/interaction-interface-1.png', 'assets/prototypes/restaurant-tycoon/interaction-interface-2.png'],
             wide: true
@@ -441,12 +441,11 @@ const RAW_PROTOTYPES = [
           },
           {
             heading: 'FIRE CLASS & BURNABLE COMPONENT',
-            media: ['assets/prototypes/dynamic-fire-system/fireclass-burnable-diagram.png', 'assets/prototypes/dynamic-fire-system/architecture/fig1-runtime-architecture.png'],
-            body: "The system is split across two classes by responsibility, each owning one half of the problem. AFire is the flame: it knows how to look for fuel, spread to it, and burn itself out. UBurnable is the fuel: it decides how its owner burns, for how long, and what happens to it as it does. The two never reach into each other's internals, they talk through a single call and a single event: AFire calls Ignite() on the UBurnable it finds, and UBurnable broadcasts OnBurnStateChanged when its state moves on, which AFire listens for to know when to start fading out.\n\nSpreading is this pair repeating itself outward. Every fire keeps overlapping the space just beyond it, and that overlap checks whatever it touches for a UBurnable component. Any actor that has one and isn't already burning gets a brand new AFire spawned onto it, which immediately starts sweeping from its own position. As long as a fire keeps finding burnable neighbours in reach, that chain keeps going on its own, object to object, with nothing deciding up front how far it's allowed to travel.\n\nEvery one of those spawned fires then drives its object through the same small state machine, Fresh, Burning, Collapsing, Burnt, using a radius that grows outward from the exact point it ignited and a tolerance that controls how long that growth takes. The logic is identical for every object: expand the radius until tolerance runs out, then move the state on. What differs per object is only the values behind that logic, not the logic itself."
+            body: "The system is split across two classes by responsibility, each owning one half of the problem. AFire is the flame: it knows how to look for fuel, spread to it, and burn itself out. UBurnable is the fuel: it decides how its owner burns, for how long, and what happens to it as it does.",
+            media: ['assets/prototypes/dynamic-fire-system/fireclass-burnable-diagram.png', 'assets/prototypes/dynamic-fire-system/architecture/fig1-runtime-architecture.png']
           },
           {
             heading: 'STRUCTURAL COLLAPSE',
-            body: "Collapse reuses whatever mesh parts a designer already built rather than fracturing anything procedurally: any static mesh component tagged Collapsable is eligible to fall, and anything left untagged just stays put. The moment an object ignites, its hierarchy is flattened, every tagged part is re-parented directly under the root with its world transform kept intact. This matters because of how Chaos physics works: simulating a component welds everything attached beneath it into one rigid body, so a part still parented under another part would never fall on its own, it would just ride along with whatever it's attached to.\n\nOnce the object is fully charred and a short CollapseDelay has passed, a looping timer picks a random remaining part each interval and runs it through the same sequence: detach it, make it movable, shrink it slightly, rebuild its collision, switch it to simulated physics, then wake the rigid body. Each part is removed from the pending list the moment it starts falling, so nothing can ever be picked twice. Once Chaos reports a fallen part has gone to sleep, it's frozen in place, physics turned back off, collision set to query-only, so it settles into static debris that a player can still walk on but never push around. The last part falling is also what finally moves the object into the Burnt state, which is the signal that tells the fire itself to start fading out.",
             noteLabel: 'BUG FIX',
             note: "Shrinking a part makes Chaos rebuild its collision shape, and switching that same part to simulated physics in the same frame could reach the old, stale shape before the rebuild lands, the checkbox would say simulating, but the part just hung in the air. Explicitly rebuilding the physics state between the shrink and the simulate call makes the order deterministic and the bug goes away.",
             media: ['assets/prototypes/dynamic-fire-system/architecture/fig9-collapse-pipeline.png']
