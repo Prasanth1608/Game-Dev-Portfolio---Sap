@@ -171,14 +171,8 @@
         <div style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.03em; text-align: center; margin-top: 8px">WHAT IS WINDFIELD</div>
         <div style="font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.8; color: #14161A; max-width: 820px; margin: 22px auto 0 auto; text-align: center">{{ project.overviewIntro }}</div>
 
-        <div class="rt-grid3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px">
-          <sc-for list="{{ project.overviewTriad }}" as="card" hint-placeholder-count="3">
-            <div style="background: {{ card.bg }}; border-top: 28px solid {{ card.borderAccent }}; border-radius: 3px; padding: 24px 22px">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: {{ card.textColor }}">{{ card.label }}</div>
-              <div style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.02em; margin-top: 8px; color: #14161A">{{ card.title }}</div>
-              <div style="font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; color: {{ card.textColor }}; margin-top: 10px; opacity: 0.92">{{ card.body }}</div>
-            </div>
-          </sc-for>
+        <div style="margin-top: 36px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(20,22,26,0.14)">
+          <img src="assets/plugins/windfield/use-cases.png" alt="WindField use cases" style="display: block; width: 100%; height: auto" />
         </div>
 
       </div>
