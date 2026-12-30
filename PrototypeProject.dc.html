@@ -224,11 +224,13 @@
                     </sc-if>
                     <sc-if value="{{ goal.hasGallery }}" hint-placeholder-val="{{ false }}">
                       <div style="margin-top: 16px">
-                        <div style="display: flex; gap: 10px">
-                          <div onClick="{{ goal.setLagWith }}" style="{{ goal.withTabStyle }}">● WITH LAG COMP</div>
-                          <div onClick="{{ goal.setLagWithout }}" style="{{ goal.withoutTabStyle }}">● WITHOUT LAG COMP</div>
+                        <div onClick="{{ goal.toggleLag }}" style="display: inline-flex; align-items: center; gap: 12px; cursor: var(--cur-hover)">
+                          <div style="{{ goal.toggleTrackStyle }}">
+                            <div style="{{ goal.toggleKnobStyle }}"></div>
+                          </div>
+                          <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 600; color: {{ goal.onCard }}">Enable Lag Compensation</div>
                         </div>
-                        <img src="{{ goal.galleryActiveSrc }}" alt="Lag compensation comparison" loading="lazy" style="width: 100%; max-height: 520px; object-fit: contain; background: #0D0E10; border-radius: 3px; border: 2px solid {{ goal.galleryBorderColor }}; display: block; margin-top: 10px">
+                        <img src="{{ goal.galleryActiveSrc }}" alt="Lag compensation comparison" loading="lazy" style="width: 100%; max-height: 520px; object-fit: contain; background: #0D0E10; border-radius: 3px; border: 2px solid {{ goal.galleryBorderColor }}; display: block; margin-top: 12px">
                       </div>
                     </sc-if>
                   </div>
@@ -630,6 +632,10 @@ class Component extends DCLogic {
     this.setState({ lagTab: tab });
   }
 
+  toggleLagTab() {
+    this.setState({ lagTab: (this.state.lagTab || 'with') === 'with' ? 'without' : 'with' });
+  }
+
   renderVals() {
     const slugOf = (p) => p.title.toLowerCase().replace(/\s+/g, '-');
     const slug = this.getSlug() || slugOf(RAW_PROTOTYPES[0]);
@@ -688,16 +694,15 @@ class Component extends DCLogic {
           const cardStyle = { background: '#FFFFFF', borderTop: `14px solid ${vividize(accent)}`, padding: '18px 22px', borderRadius: '2px' };
           const lagTab = this.state.lagTab || 'with';
           const isLagWith = lagTab !== 'without';
-          const withTabStyle = { fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', padding: '8px 14px', borderRadius: '20px', cursor: 'var(--cur-hover)', color: isLagWith ? '#14161A' : '#FFFFFF', background: isLagWith ? '#6EE7C8' : 'rgba(20,22,26,0.08)' };
-          const withoutTabStyle = { fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', padding: '8px 14px', borderRadius: '20px', cursor: 'var(--cur-hover)', color: !isLagWith ? '#14161A' : '#FFFFFF', background: !isLagWith ? '#F0B5C7' : 'rgba(20,22,26,0.08)' };
+          const toggleTrackStyle = { width: '46px', height: '26px', borderRadius: '13px', position: 'relative', flex: 'none', transition: 'background 0.2s ease', background: isLagWith ? '#22C55E' : '#D7D9DC' };
+          const toggleKnobStyle = { position: 'absolute', top: '3px', left: isLagWith ? '23px' : '3px', width: '20px', height: '20px', borderRadius: '50%', background: '#FFFFFF', boxShadow: '0 1px 3px rgba(0,0,0,0.3)', transition: 'left 0.2s ease' };
           return {
             ...g, hasPoints: !!(g.points && g.points.length), hasMedia: !!(g.media && g.media.length), hasNote: !!g.note, noteLabel: g.noteLabel || 'NOTE', mediaSlots, mediaGridStyle, accent, fillBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(accent), cardStyle,
             hasGallery: !!(g.galleryWith && g.galleryWithout),
             galleryActiveSrc: isLagWith ? g.galleryWith : g.galleryWithout,
-            galleryBorderColor: isLagWith ? '#6EE7C8' : '#F0B5C7',
-            withTabStyle, withoutTabStyle,
-            setLagWith: () => this.setLagTab('with'),
-            setLagWithout: () => this.setLagTab('without')
+            galleryBorderColor: isLagWith ? '#22C55E' : '#D7D9DC',
+            toggleTrackStyle, toggleKnobStyle,
+            toggleLag: () => this.toggleLagTab()
           };
         })
       }))
