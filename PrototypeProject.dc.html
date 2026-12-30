@@ -512,7 +512,7 @@ const RAW_PROTOTYPES = [
           },
           {
             heading: 'ARCHITECTURE',
-            points: ['GameMode — server only', 'GameState — replicated match phase/timer', 'PlayerState — replicated per-player hits', 'Weapon — replicated fire + hit FX', 'Target — hit validation', 'UMG Widgets — per-client, event-driven']
+            points: ['GameMode (server only): controls the round flow and holds the lag compensation settings (on/off, max rewind time)', 'GameState: replicated match phase and timer', 'PlayerState: replicated hits for each player', 'Weapon: Server RPC firing, lag check, rewind → trace → restore, replicated hit FX', 'Target: server-side patrol, timestamped positions saved for rewind', 'UMG widgets: per client, event-driven']
           },
           {
             heading: 'HOST AND JOIN',
