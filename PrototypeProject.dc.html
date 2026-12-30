@@ -516,11 +516,17 @@ const RAW_PROTOTYPES = [
           },
           {
             heading: 'HOST AND JOIN',
-            body: "Two players host or join a LAN session through Unreal's Online Subsystem Null, a direct LAN connection between two machines, no internet matchmaking or third-party service involved."
+            body: "One player hosts a LAN session and up to two others join, using Unreal's Online Subsystem Null. The host runs as a listen server, so everyone connects directly over the local network, with no internet matchmaking or third-party services. The player limit is configurable."
           },
           {
             heading: 'FIRE LOGIC — SERVER-SIDE',
-            body: "A client only ever sends intent to fire through a Server RPC. The server validates the match phase, runs the actual hit trace, and multicasts the result back to every client, so a client can never fake a hit."
+            body: "The client sends only its intent to fire and a timestamp through a Server RPC. The server validates the match phase and the shot's age, runs the hit trace with lag compensation, and multicasts the result to every client. Clients never report their own hits, so the server always has the final say."
+          },
+          {
+            heading: 'LAG COMPENSATION: SERVER REWIND',
+            body: "Players with higher ping see moving targets slightly in the past, so accurate shots could miss on the server. To fix this, the server saves timestamped target positions. For each shot, it:",
+            points: ['Rewinds targets to the moment the shooter saw', 'Runs the hit trace', 'Restores targets to their present positions'],
+            note: "Shots older than 250 ms are rejected to keep it fair. It can be turned on or off, and was tested with up to 2000 ms of simulated lag by raising that limit."
           },
           {
             heading: 'TIMER, HITS & PHASE REPLICATION',
