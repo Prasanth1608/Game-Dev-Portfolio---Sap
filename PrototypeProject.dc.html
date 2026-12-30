@@ -222,6 +222,15 @@
                         <div style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.65; color: {{ goal.onCard }}">{{ goal.note }}</div>
                       </div>
                     </sc-if>
+                    <sc-if value="{{ goal.hasGallery }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top: 16px">
+                        <div style="display: flex; gap: 10px">
+                          <div onClick="{{ goal.setLagWith }}" style="{{ goal.withTabStyle }}">● WITH LAG COMP</div>
+                          <div onClick="{{ goal.setLagWithout }}" style="{{ goal.withoutTabStyle }}">● WITHOUT LAG COMP</div>
+                        </div>
+                        <img src="{{ goal.galleryActiveSrc }}" alt="Lag compensation comparison" loading="lazy" style="width: 100%; max-height: 520px; object-fit: contain; background: #0D0E10; border-radius: 3px; border: 2px solid {{ goal.galleryBorderColor }}; display: block; margin-top: 10px">
+                      </div>
+                    </sc-if>
                   </div>
                 </sc-for>
               </div>
@@ -414,7 +423,7 @@ const RAW_PROTOTYPES = [
     ]
   },
   {
-    title: 'DYNAMIC FIRE SYSTEM', tags: 'UNREAL ENGINE 5 · C++ · NIAGARA · CHAOS PHYSICS', accent: '#F0B5C7',
+    title: 'SPREADING FIRE GAMEPLAY SYSTEM', tags: 'UNREAL ENGINE 5 · C++ · NIAGARA · CHAOS PHYSICS', accent: '#F0B5C7',
     banner: 'assets/prototypes/dynamic-fire-system/banner.png', bannerVideoId: 'OVh105VYLOw',
     // Technical architecture PDF viewer removed for now — restore by uncommenting:
     // archBasePath: 'assets/prototypes/dynamic-fire-system/architecture', archPageCount: 8,
@@ -429,7 +438,7 @@ const RAW_PROTOTYPES = [
         goals: [
           {
             heading: 'OVERVIEW',
-            body: "DYNAMIC FIRE SYSTEM is a gameplay system built in Unreal Engine 5 where fire spreads from object to object on its own, chars what it touches, and brings structures down piece by piece, driven by two small C++ classes and a single material.",
+            body: "SPREADING FIRE GAMEPLAY SYSTEM is a gameplay system built in Unreal Engine 5 where fire spreads from object to object on its own, chars what it touches, and brings structures down piece by piece, driven by two small C++ classes and a single material.",
             media: []
           },
           {
@@ -507,7 +516,7 @@ const RAW_PROTOTYPES = [
         goals: [
           {
             heading: 'OVERVIEW',
-            body: "TARGET ARENA is a 2-player LAN multiplayer shooter built in Unreal Engine 5, where two players host or join a session, compete to hit targets within a timed round, and see identical, server-replicated scores and a winner at the end. Every shot, hit and score update is validated on the server and replicated out to both machines, so neither client can fake a result.",
+            body: "TARGET ARENA is a LAN multiplayer shooter for up to 3 players, built in Unreal Engine 5 with C++. Players host or join a session, compete to hit moving targets in a timed round, and see the same server-replicated scores and winner at the end. Every shot, hit and score is decided on the server, and custom lag compensation keeps hits fair for players with higher ping.",
             media: []
           },
           {
@@ -526,7 +535,9 @@ const RAW_PROTOTYPES = [
             heading: 'LAG COMPENSATION: SERVER REWIND',
             body: "Players with higher ping see moving targets slightly in the past, so accurate shots could miss on the server. To fix this, the server saves timestamped target positions. For each shot, it:",
             points: ['Rewinds targets to the moment the shooter saw', 'Runs the hit trace', 'Restores targets to their present positions'],
-            note: "Shots older than 250 ms are rejected to keep it fair. It can be turned on or off, and was tested with up to 2000 ms of simulated lag by raising that limit."
+            note: "Shots older than 250 ms are rejected to keep it fair. It can be turned on or off, and was tested with up to 2000 ms of simulated lag by raising that limit.",
+            galleryWith: 'assets/games/target-arena/lag-compensation-test.gif',
+            galleryWithout: 'assets/games/target-arena/no-lag-compensation-test.gif'
           },
           {
             heading: 'TIMER, HITS & PHASE REPLICATION',
@@ -615,6 +626,10 @@ class Component extends DCLogic {
     this.setState({ lightboxSrc: null });
   }
 
+  setLagTab(tab) {
+    this.setState({ lagTab: tab });
+  }
+
   renderVals() {
     const slugOf = (p) => p.title.toLowerCase().replace(/\s+/g, '-');
     const slug = this.getSlug() || slugOf(RAW_PROTOTYPES[0]);
@@ -671,7 +686,19 @@ class Component extends DCLogic {
           const mediaSlots = Array.from({ length: slotCount }, (_, i) => mediaList[i] ? { src: mediaList[i], isPlaceholder: false } : { src: '', isPlaceholder: true });
           const mediaGridStyle = `display: grid; grid-template-columns: repeat(${slotCount}, 1fr); gap: 10px; margin-top: 14px`;
           const cardStyle = { background: '#FFFFFF', borderTop: `14px solid ${vividize(accent)}`, padding: '18px 22px', borderRadius: '2px' };
-          return { ...g, hasPoints: !!(g.points && g.points.length), hasMedia: !!(g.media && g.media.length), hasNote: !!g.note, noteLabel: g.noteLabel || 'NOTE', mediaSlots, mediaGridStyle, accent, fillBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(accent), cardStyle };
+          const lagTab = this.state.lagTab || 'with';
+          const isLagWith = lagTab !== 'without';
+          const withTabStyle = { fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', padding: '8px 14px', borderRadius: '20px', cursor: 'var(--cur-hover)', color: isLagWith ? '#14161A' : '#FFFFFF', background: isLagWith ? '#6EE7C8' : 'rgba(20,22,26,0.08)' };
+          const withoutTabStyle = { fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', padding: '8px 14px', borderRadius: '20px', cursor: 'var(--cur-hover)', color: !isLagWith ? '#14161A' : '#FFFFFF', background: !isLagWith ? '#F0B5C7' : 'rgba(20,22,26,0.08)' };
+          return {
+            ...g, hasPoints: !!(g.points && g.points.length), hasMedia: !!(g.media && g.media.length), hasNote: !!g.note, noteLabel: g.noteLabel || 'NOTE', mediaSlots, mediaGridStyle, accent, fillBg: '#FFFFFF', onCard: '#14161A', borderAccent: vividize(accent), cardStyle,
+            hasGallery: !!(g.galleryWith && g.galleryWithout),
+            galleryActiveSrc: isLagWith ? g.galleryWith : g.galleryWithout,
+            galleryBorderColor: isLagWith ? '#6EE7C8' : '#F0B5C7',
+            withTabStyle, withoutTabStyle,
+            setLagWith: () => this.setLagTab('with'),
+            setLagWithout: () => this.setLagTab('without')
+          };
         })
       }))
     };
