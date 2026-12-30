@@ -480,7 +480,7 @@ function card(color, bodyMore) {
 
 const RAW_TOOLS = [
   {
-    title: 'WIND FIELD',
+    title: 'WIND FIELD - GAMEPLAY SYSTEM',
     eyebrow: 'WINDFIELD',
     tags: 'UNREAL ENGINE 5 · C++ · PLUGIN',
     accent: '#FF7A4D',
@@ -701,7 +701,7 @@ class Component extends DCLogic {
       bannerBg: p.banner ? `center / cover no-repeat url(${p.banner}), linear-gradient(160deg, #0C1418, #050809)` : `linear-gradient(160deg, #0C1418, #050809)`,
       bannerVideoSrc: p.bannerVideoId ? `https://www.youtube.com/embed/${p.bannerVideoId}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&playlist=${p.bannerVideoId}` : '',
       noBanner: !p.banner && !p.bannerVideoId,
-      showTopTrailer: !!p.bannerVideoId && p.title !== 'WIND FIELD',
+      showTopTrailer: !!p.bannerVideoId && p.title !== 'WIND FIELD - GAMEPLAY SYSTEM',
       trailerEmbedSrc: p.bannerVideoId ? `https://www.youtube.com/embed/${p.bannerVideoId}?rel=0` : '',
       borderMid: hexToRgba(p.accent, 0.35),
       borderLight: hexToRgba(p.accent, 0.25),
